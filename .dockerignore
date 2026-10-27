@@ -1,0 +1,11 @@
+.husky
+.vscode
+node_modules
+dist
+build
+.env*
+.git
+.gitignore
+.gitattributes
+compose.*
+Dockerfile

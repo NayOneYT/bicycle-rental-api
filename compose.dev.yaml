@@ -1,0 +1,33 @@
+name: bicycle-rental-api
+
+services:
+  db:
+    image: postgres:17-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: rental_user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: bicycle_rental_api
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rental_user", "-d", "bicycle-rental-api"]
+      interval: 5s
+      timeout: 3s
+
+  app:
+    build: ./
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:
