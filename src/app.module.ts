@@ -2,6 +2,8 @@ import { Module } from "@nestjs/common"
 import { ConfigModule, ConfigService } from "@nestjs/config"
 import { TypeOrmModule } from "@nestjs/typeorm"
 import { entities } from "./database/entities/index.js"
+import { APP_FILTER } from "@nestjs/core"
+import { AllExceptionFilter } from "./filters/all-exceptions.filter.js"
 
 @Module({
   imports: [
@@ -20,6 +22,6 @@ import { entities } from "./database/entities/index.js"
     })
   ],
   controllers: [],
-  providers: []
+  providers: [{ provide: APP_FILTER, useClass: AllExceptionFilter }]
 })
 export class AppModule {}
