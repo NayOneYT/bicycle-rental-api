@@ -10,7 +10,11 @@ import { entities } from "./database/entities/index.js"
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: "postgres",
-        url: config.getOrThrow("DATABASE_URL"),
+        host: config.getOrThrow("DATABASE_HOST"),
+        port: +config.getOrThrow("DATABASE_PORT"),
+        username: config.getOrThrow("DATABASE_USERNAME"),
+        password: config.getOrThrow("DATABASE_PASSWORD"),
+        database: config.getOrThrow("DATABASE_NAME"),
         entities
       })
     })
