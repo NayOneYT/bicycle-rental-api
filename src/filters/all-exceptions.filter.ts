@@ -1,6 +1,7 @@
-import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from "@nestjs/common"
+import { ExceptionFilter, Catch, ArgumentsHost, HttpException, InternalServerErrorException } from "@nestjs/common"
 import { HttpAdapterHost } from "@nestjs/core"
-import { AppError } from "../app.error.js"
+import { AppError } from "../errors/app.error.js"
+import { ValidationError } from "../errors/validation.error.js"
 
 @Catch()
 export class AllExceptionFilter implements ExceptionFilter {
@@ -9,26 +10,46 @@ export class AllExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const { httpAdapter } = this.httpAdapterHost
     const httpContext = host.switchToHttp()
-    const statusCode =
-      exception instanceof AppError
-        ? exception.statusCode
-        : exception instanceof HttpException
-          ? exception.getStatus()
-          : HttpStatus.INTERNAL_SERVER_ERROR
-    const response = exception instanceof HttpException ? exception.getResponse() : undefined
-    const error =
-      exception instanceof AppError
-        ? exception.type
-        : exception instanceof HttpException
-          ? typeof response === "object" && "error" in response
-            ? response.error
-            : "Unknown Error"
-          : "Internal Server Error"
-    const message =
-      exception instanceof AppError || exception instanceof HttpException ? exception.message : "Internal Server Error"
-    const details = exception instanceof AppError ? exception.details : null
-    const path = httpAdapter.getRequestUrl(httpContext.getRequest())
-    const timestamp = new Date().toISOString()
-    httpAdapter.reply(httpContext.getResponse(), { statusCode, error, message, details, path, timestamp }, statusCode)
+
+    let statusCode, error, message, details
+    if (exception instanceof ValidationError) {
+      statusCode = exception.getStatus()
+      const responseBody = exception.getResponse() as { error: string }
+      error = responseBody.error
+      message = exception.message
+      details = exception.fieldErrors
+    } else if (exception instanceof AppError) {
+      statusCode = exception.statusCode
+      error = exception.type
+      message = exception.message
+      details = exception.details
+    } else if (exception instanceof HttpException) {
+      statusCode = exception.getStatus()
+      const responseBody = exception.getResponse()
+      error =
+        typeof responseBody === "object"
+          ? "error" in responseBody
+            ? responseBody.error
+            : exception.message
+          : responseBody
+      message = exception.message
+      details = null
+    } else {
+      console.error(exception)
+      this.catch(new InternalServerErrorException(), host)
+      return
+    }
+    httpAdapter.reply(
+      httpContext.getResponse(),
+      {
+        statusCode,
+        error,
+        message,
+        details,
+        path: httpAdapter.getRequestUrl(httpContext.getRequest()),
+        timestamp: new Date().toISOString()
+      },
+      statusCode
+    )
   }
 }
