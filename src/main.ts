@@ -1,7 +1,7 @@
 import { NestFactory } from "@nestjs/core"
 import { AppModule } from "./app.module.js"
 import { ValidationPipe } from "@nestjs/common"
-import { ValidationError } from "./errors/validation.error.js"
+import { ValidationError } from "./shared/errors/validation.error.js"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
 
 async function bootstrap() {
@@ -21,6 +21,7 @@ async function bootstrap() {
     .setTitle("Bicycle Rental API")
     // TODO: make the description informative
     .setDescription("API Description")
+    .addBearerAuth()
     .build()
   const document = SwaggerModule.createDocument(app, config)
   SwaggerModule.setup("api/docs", app, document)

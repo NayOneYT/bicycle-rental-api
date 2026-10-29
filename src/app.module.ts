@@ -4,6 +4,8 @@ import { TypeOrmModule } from "@nestjs/typeorm"
 import { entities } from "./database/entities/index.js"
 import { APP_FILTER } from "@nestjs/core"
 import { AllExceptionFilter } from "./filters/all-exceptions.filter.js"
+import { AuthModule } from "./modules/auth/auth.module.js"
+import { UsersModule } from "./modules/users/users.module.js"
 
 @Module({
   imports: [
@@ -19,9 +21,10 @@ import { AllExceptionFilter } from "./filters/all-exceptions.filter.js"
         database: config.getOrThrow("DATABASE_NAME"),
         entities
       })
-    })
+    }),
+    AuthModule,
+    UsersModule
   ],
-  controllers: [],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionFilter }]
 })
 export class AppModule {}
