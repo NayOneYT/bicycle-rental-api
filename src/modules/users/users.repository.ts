@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
 import { User } from "@/database/entities/user.entity.js"
 import { Repository } from "typeorm"
+import { FindUsersDto } from "./dto/index.js"
 
 @Injectable()
 export class UsersRepository {
@@ -19,7 +20,20 @@ export class UsersRepository {
     return this.repository.findOneBy({ email })
   }
 
+  findMany(dto: FindUsersDto) {
+    return this.repository.find({
+      where: dto.role ? { role: dto.role } : {},
+      select: { id: true, username: true, email: true, role: true },
+      take: dto.limit,
+      skip: dto.limit * (dto.page - 1)
+    })
+  }
+
   save(user: User) {
     return this.repository.save(user)
+  }
+
+  deleteById(id: number) {
+    return this.repository.delete(id)
   }
 }
