@@ -1,9 +1,8 @@
 import { Injectable } from "@nestjs/common"
-import { UsersRepository } from "../users/users.repository.js"
+import { UsersService } from "../users/users.service.js"
 import { RegisterDto, LoginDto } from "./dto/index.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
-import { User, UserRole } from "@/database/entities/user.entity.js"
-import { hashPassword } from "@/shared/utils/hash-password.js"
+import { UserRole } from "@/database/entities/user.entity.js"
 import bcrypt from "bcrypt"
 import { JwtService, JwtSignOptions } from "@nestjs/jwt"
 import { ConfigService } from "@nestjs/config"
@@ -16,7 +15,7 @@ export class AuthService {
   private readonly jwtRefreshSignOptions: JwtSignOptions
 
   constructor(
-    private readonly usersRepository: UsersRepository,
+    private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
     configService: ConfigService,
     private readonly userSessionsRepository: UserSessionsRepository
@@ -27,28 +26,16 @@ export class AuthService {
     }
   }
 
-  async register(dto: RegisterDto) {
-    const [userWithThisUsername, userWithThisEmail] = await Promise.all([
-      this.usersRepository.findByUsername(dto.username),
-      this.usersRepository.findByEmail(dto.email)
-    ])
-    if (userWithThisUsername) {
-      const message = "This username is taken"
-      throw new AppError(AppErrorType.Conflict, message, { username: message })
-    }
-    if (userWithThisEmail) {
-      const message = "This email is taken"
-      throw new AppError(AppErrorType.Conflict, message, { email: message })
-    }
-    const user = new User()
-    user.username = dto.username
-    user.email = dto.email
-    user.passwordHash = await hashPassword(dto.password)
-    return this.usersRepository.save(user)
+  register(dto: RegisterDto) {
+    return this.usersService.create({
+      username: dto.username,
+      email: dto.email,
+      password: dto.password
+    })
   }
 
   async login(dto: LoginDto) {
-    const user = await this.usersRepository.findByUsername(dto.username)
+    const user = await this.usersService.findByUsername(dto.username)
     const isPasswordCorrect = user ? await bcrypt.compare(dto.password, user.passwordHash) : false
     if (!user || !isPasswordCorrect)
       throw new AppError(AppErrorType.Unauthorized, "User not found or incorrect password")
@@ -56,7 +43,7 @@ export class AuthService {
   }
 
   async refresh(userId: number, oldRefreshToken: string) {
-    const user = await this.usersRepository.findById(userId)
+    const user = await this.usersService.findById(userId)
     if (!user) throw new AppError(AppErrorType.NotFound, "User not found")
     await this.userSessionsRepository.deleteByRefreshToken(oldRefreshToken)
     return this.createNewSession(userId, user.role)

@@ -4,10 +4,14 @@ import { UserSessionsRepository } from "../user-sessions/user-sessions.repositor
 import { CreateUserDto, FindUsersDto, FindUserDto, UpdateUserDto } from "./dto/index.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { User } from "@/database/entities/user.entity.js"
-import { hashPassword } from "@/shared/utils/hash-password.js"
+import bcrypt from "bcrypt"
 
 @Injectable()
 export class UsersService {
+  private async hashPassword(password: string) {
+    return await bcrypt.hash(password, 10)
+  }
+
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly userSessionsRepository: UserSessionsRepository
@@ -29,8 +33,8 @@ export class UsersService {
     const user = new User()
     user.username = dto.username
     user.email = dto.email
-    user.passwordHash = await hashPassword(dto.password)
-    user.role = dto.role
+    user.passwordHash = await this.hashPassword(dto.password)
+    if (dto.role) user.role = dto.role
     return this.usersRepository.save(user)
   }
 
@@ -71,7 +75,7 @@ export class UsersService {
     if (dto.username) user.username = dto.username
     if (dto.email) user.email = dto.email
     if (dto.password) {
-      user.passwordHash = await hashPassword(dto.password)
+      user.passwordHash = await this.hashPassword(dto.password)
       // TODO: wrap the deletion of sessions and the user update in a transaction
       await this.userSessionsRepository.deleteAllByUserId(id)
     }
@@ -82,5 +86,17 @@ export class UsersService {
   async delete(id: number) {
     const result = await this.usersRepository.deleteById(id)
     if (!result.affected) throw new AppError(AppErrorType.NotFound, "User not found")
+  }
+
+  findById(id: number) {
+    return this.usersRepository.findById(id)
+  }
+
+  findByUsername(username: string) {
+    return this.usersRepository.findByUsername(username)
+  }
+
+  findByEmail(email: string) {
+    return this.usersRepository.findByEmail(email)
   }
 }

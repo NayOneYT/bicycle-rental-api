@@ -1,5 +1,5 @@
 import { IsUsername, IsEmail, IsPassword } from "@/shared/decorators/index.js"
-import { IsEnum } from "class-validator"
+import { IsEnum, IsOptional } from "class-validator"
 import { UserRole } from "@/database/entities/user.entity.js"
 
 export class CreateUserDto {
@@ -12,6 +12,7 @@ export class CreateUserDto {
   @IsPassword()
   password: string
 
+  @IsOptional()
   @IsEnum(UserRole)
-  role: UserRole
+  role?: UserRole
 }

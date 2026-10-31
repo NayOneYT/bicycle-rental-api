@@ -11,6 +11,6 @@ import { UserSessionsModule } from "../user-sessions/user-sessions.module.js"
   imports: [TypeOrmModule.forFeature([User]), AuthSecurityModule, UserSessionsModule],
   controllers: [UsersController],
   providers: [UsersService, UsersRepository],
-  exports: [UsersRepository]
+  exports: [UsersService]
 })
 export class UsersModule {}
