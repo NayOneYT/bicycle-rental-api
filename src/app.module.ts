@@ -6,6 +6,7 @@ import { APP_FILTER } from "@nestjs/core"
 import { AllExceptionFilter } from "./filters/all-exceptions.filter.js"
 import { AuthModule } from "./modules/auth/auth.module.js"
 import { UsersModule } from "./modules/users/users.module.js"
+import { BicyclesModule } from "./modules/bicycles/bicycles.module.js"
 
 @Module({
   imports: [
@@ -23,7 +24,8 @@ import { UsersModule } from "./modules/users/users.module.js"
       })
     }),
     AuthModule,
-    UsersModule
+    UsersModule,
+    BicyclesModule
   ],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionFilter }]
 })
