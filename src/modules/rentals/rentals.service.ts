@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { RentalsRepository } from "./rentals.repository.js"
 import { CreateRentalDto, FindRentalsDto } from "./dto/index.js"
 import { Rental, RentalStatus } from "@/database/entities/rental.entity.js"
-import { DataSource } from "typeorm"
+import { DataSource, EntityManager } from "typeorm"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { BicyclesService } from "../bicycles/bicycles.service.js"
 import { UsersService } from "../users/users.service.js"
@@ -16,6 +16,10 @@ export class RentalsService {
     private readonly bicyclesService: BicyclesService,
     private readonly usersService: UsersService
   ) {}
+
+  findOne(id: number, manager: EntityManager) {
+    return this.rentalsRepository.findById(id, manager)
+  }
 
   findMany(dto: FindRentalsDto) {
     return this.rentalsRepository.findMany(dto)

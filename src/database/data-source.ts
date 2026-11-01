@@ -1,14 +1,18 @@
-import { DataSource } from "typeorm"
-import "dotenv/config"
+import { DataSource, DataSourceOptions } from "typeorm"
+import { SeederOptions } from "typeorm-extension"
 import { entities } from "./entities/index.js"
+import "dotenv/config"
 
-export default new DataSource({
+const options: DataSourceOptions & SeederOptions = {
   type: "postgres",
-  host: "localhost", // hardcode host because migrations are runs locally
+  host: process.env.DATABASE_HOST,
   port: +!process.env.DATABASE_PORT,
   username: process.env.DATABASE_USERNAME,
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_NAME,
   entities,
-  migrations: ["src/database/migrations/*.ts"]
-})
+  migrations: ["src/database/migrations/*.ts"],
+  seeds: ["src/database/seeds/*.ts"]
+}
+
+export default new DataSource(options)

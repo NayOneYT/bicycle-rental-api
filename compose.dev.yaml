@@ -1,10 +1,10 @@
-name: bicycle-rental-api
+name: bicycle-rental-api-dev
 
 services:
   db:
     image: postgres:17-alpine
     ports:
-      - "5432:5432"
+      - "${DATABASE_PORT}:5432"
     environment:
       POSTGRES_USER: ${DATABASE_USERNAME}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
@@ -17,11 +17,15 @@ services:
       timeout: 3s
 
   app:
-    build: ./
+    build:
+      context: ./
+      dockerfile: Dockerfile.dev
     ports:
-      - "3000:3000"
+      - "${PORT}:${PORT}"
     env_file:
       - .env
+    environment:
+      DATABASE_HOST: db
     depends_on:
       db:
         condition: service_healthy

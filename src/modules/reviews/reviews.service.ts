@@ -1,0 +1,47 @@
+import { Injectable } from "@nestjs/common"
+import { ReviewsRepository } from "./reviews.repository.js"
+import { CreateReviewDto, FindBicycleReviewsDto } from "./dto/index.js"
+import { DataSource } from "typeorm"
+import { BicyclesService } from "../bicycles/bicycles.service.js"
+import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
+import { RentalsService } from "../rentals/rentals.service.js"
+import { RentalStatus } from "@/database/entities/rental.entity.js"
+import { Review } from "@/database/entities/review.entity.js"
+
+@Injectable()
+export class ReviewsService {
+  constructor(
+    private readonly reviewsRepository: ReviewsRepository,
+    private readonly dataSource: DataSource,
+    private readonly bicyclesService: BicyclesService,
+    private readonly rentalsService: RentalsService
+  ) {}
+
+  async findMany(bicycleId: number, dto: FindBicycleReviewsDto) {
+    return this.dataSource.transaction(async (manager) => {
+      const bicycle = await this.bicyclesService.findOne(bicycleId, manager)
+      if (!bicycle) throw new AppError(AppErrorType.NotFound, "Bicycle not found")
+      return this.reviewsRepository.findByBicycleId(bicycleId, dto)
+    })
+  }
+
+  async create(userId: number, rentalId: number, dto: CreateReviewDto) {
+    return this.dataSource.transaction(async (manager) => {
+      const [rental, existingReview] = await Promise.all([
+        this.rentalsService.findOne(rentalId, manager),
+        this.reviewsRepository.findByRentalId(rentalId, manager)
+      ])
+      if (!rental) throw new AppError(AppErrorType.NotFound, "Rental not found")
+      if (rental.user.id !== userId)
+        throw new AppError(AppErrorType.Forbidden, "You can only leave reviews for your own rentals.")
+      if (existingReview) throw new AppError(AppErrorType.Conflict, "A review has already been left for this rental.")
+      if (rental.status !== RentalStatus.Completed)
+        throw new AppError(AppErrorType.Conflict, "You can only leave a review for a completed rental.")
+      const review = new Review()
+      review.rating = dto.rating
+      review.comment = dto.comment
+      review.rental = rental
+      return this.reviewsRepository.save(review, manager)
+    })
+  }
+}

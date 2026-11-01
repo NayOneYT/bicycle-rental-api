@@ -4,15 +4,11 @@ import { UserSessionsRepository } from "../user-sessions/user-sessions.repositor
 import { CreateUserDto, FindUsersDto, FindUserDto, UpdateUserDto } from "./dto/index.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { User } from "@/database/entities/user.entity.js"
-import bcrypt from "bcrypt"
 import { EntityManager } from "typeorm"
+import { hashPassword } from "@/shared/utils/index.js"
 
 @Injectable()
 export class UsersService {
-  private async hashPassword(password: string) {
-    return await bcrypt.hash(password, 10)
-  }
-
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly userSessionsRepository: UserSessionsRepository
@@ -34,7 +30,7 @@ export class UsersService {
     const user = new User()
     user.username = dto.username
     user.email = dto.email
-    user.passwordHash = await this.hashPassword(dto.password)
+    user.passwordHash = await hashPassword(dto.password)
     if (dto.role) user.role = dto.role
     return this.usersRepository.save(user)
   }
@@ -76,7 +72,7 @@ export class UsersService {
     if (dto.username) user.username = dto.username
     if (dto.email) user.email = dto.email
     if (dto.password) {
-      user.passwordHash = await this.hashPassword(dto.password)
+      user.passwordHash = await hashPassword(dto.password)
       // TODO: wrap the deletion of sessions and the user update in a transaction
       await this.userSessionsRepository.deleteAllByUserId(id)
     }

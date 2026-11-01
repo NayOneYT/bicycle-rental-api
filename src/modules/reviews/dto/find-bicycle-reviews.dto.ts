@@ -1,0 +1,39 @@
+import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
+import { Type } from "class-transformer"
+import { IsRating } from "../decorators/is-rating.decorator.js"
+
+enum SortField {
+  Rating = "rating",
+  UpdatedAt = "updatedAt"
+}
+
+enum SortOrder {
+  ASC = "ASC",
+  DESC = "DESC"
+}
+
+export class FindBicycleReviewsDto {
+  @IsOptional()
+  @IsRating()
+  rating?: number
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @IsPositive()
+  limit: number = 10
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @IsPositive()
+  page: number = 1
+
+  @IsOptional()
+  @IsEnum(SortField)
+  sort?: SortField
+
+  @IsOptional()
+  @IsEnum(SortOrder)
+  order: SortOrder = SortOrder.ASC
+}

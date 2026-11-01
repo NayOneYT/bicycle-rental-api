@@ -16,7 +16,8 @@
     "lint": "eslint \"src/**/*.ts\"",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "prepare": "husky",
-    "typeorm": "typeorm-ts-node-esm"
+    "typeorm": "typeorm-ts-node-esm",
+    "seed:run": "node --loader ts-node/esm ./node_modules/typeorm-extension/bin/cli.mjs seed run"
   },
   "lint-staged": {
     "src/**/*.ts": [
@@ -41,7 +42,8 @@
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "typeorm": "^1.1.2"
+    "typeorm": "^1.1.2",
+    "typeorm-extension": "^4.3.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
