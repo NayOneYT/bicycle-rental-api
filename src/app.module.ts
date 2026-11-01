@@ -7,6 +7,7 @@ import { AllExceptionFilter } from "./filters/all-exceptions.filter.js"
 import { AuthModule } from "./modules/auth/auth.module.js"
 import { UsersModule } from "./modules/users/users.module.js"
 import { BicyclesModule } from "./modules/bicycles/bicycles.module.js"
+import { RentalsModule } from "./modules/rentals/rentals.module.js"
 
 @Module({
   imports: [
@@ -25,7 +26,8 @@ import { BicyclesModule } from "./modules/bicycles/bicycles.module.js"
     }),
     AuthModule,
     UsersModule,
-    BicyclesModule
+    BicyclesModule,
+    RentalsModule
   ],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionFilter }]
 })

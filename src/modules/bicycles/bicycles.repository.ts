@@ -8,8 +8,10 @@ import { FindBicyclesDto } from "./dto/index.js"
 export class BicyclesRepository {
   constructor(@InjectRepository(Bicycle) private readonly repository: Repository<Bicycle>) {}
 
-  findById(id: number) {
-    return this.repository.findOneBy({ id })
+  findById(id: number, manager?: EntityManager) {
+    return manager
+      ? manager.findOne(Bicycle, { where: { id }, lock: { mode: "pessimistic_write" } })
+      : this.repository.findOneBy({ id })
   }
 
   findMany(dto: FindBicyclesDto) {

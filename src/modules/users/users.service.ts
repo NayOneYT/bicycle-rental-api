@@ -5,6 +5,7 @@ import { CreateUserDto, FindUsersDto, FindUserDto, UpdateUserDto } from "./dto/i
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { User } from "@/database/entities/user.entity.js"
 import bcrypt from "bcrypt"
+import { EntityManager } from "typeorm"
 
 @Injectable()
 export class UsersService {
@@ -88,8 +89,8 @@ export class UsersService {
     if (!result.affected) throw new AppError(AppErrorType.NotFound, "User not found")
   }
 
-  findById(id: number) {
-    return this.usersRepository.findById(id)
+  findById(id: number, manager?: EntityManager) {
+    return this.usersRepository.findById(id, manager)
   }
 
   findByUsername(username: string) {

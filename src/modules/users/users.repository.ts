@@ -1,15 +1,17 @@
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
 import { User } from "@/database/entities/user.entity.js"
-import { Repository } from "typeorm"
+import { EntityManager, Repository } from "typeorm"
 import { FindUsersDto } from "./dto/index.js"
 
 @Injectable()
 export class UsersRepository {
   constructor(@InjectRepository(User) private readonly repository: Repository<User>) {}
 
-  findById(id: number) {
-    return this.repository.findOneBy({ id })
+  findById(id: number, manager?: EntityManager) {
+    return manager
+      ? manager.findOne(User, { where: { id }, lock: { mode: "pessimistic_write" } })
+      : this.repository.findOneBy({ id })
   }
 
   findByUsername(username: string) {

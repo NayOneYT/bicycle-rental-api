@@ -39,4 +39,8 @@ export class BicyclesService {
     const result = await this.bicyclesRepository.updateStatus(id, status, manager)
     if (!result.affected) throw new AppError(AppErrorType.NotFound, "Bicycle not found")
   }
+
+  findOne(id: number, manager: EntityManager) {
+    return this.bicyclesRepository.findById(id, manager)
+  }
 }
