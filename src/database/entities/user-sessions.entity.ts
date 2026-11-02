@@ -8,7 +8,7 @@ export class UserSession {
 
   @ManyToOne(() => User, { nullable: false, onDelete: "CASCADE" })
   @JoinColumn({ name: "user_id" })
-  userId: number
+  user: User
 
   @Column({ name: "refresh_token", unique: true })
   refreshToken: string

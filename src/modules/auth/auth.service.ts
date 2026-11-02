@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { UsersService } from "../users/users.service.js"
 import { RegisterDto, LoginDto } from "./dto/index.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
-import { UserRole } from "@/database/entities/user.entity.js"
+import { User, UserRole } from "@/database/entities/user.entity.js"
 import bcrypt from "bcrypt"
 import { JwtService, JwtSignOptions } from "@nestjs/jwt"
 import { ConfigService } from "@nestjs/config"
@@ -39,27 +39,27 @@ export class AuthService {
     const isPasswordCorrect = user ? await bcrypt.compare(dto.password, user.passwordHash) : false
     if (!user || !isPasswordCorrect)
       throw new AppError(AppErrorType.Unauthorized, "User not found or incorrect password")
-    return this.createNewSession(user.id, user.role)
+    return this.createNewSession(user, user.role)
   }
 
   async refresh(userId: number, oldRefreshToken: string) {
     const user = await this.usersService.findById(userId)
     if (!user) throw new AppError(AppErrorType.NotFound, "User not found")
     await this.userSessionsRepository.deleteByRefreshToken(oldRefreshToken)
-    return this.createNewSession(userId, user.role)
+    return this.createNewSession(user, user.role)
   }
 
   logout(refreshToken: string) {
     this.userSessionsRepository.deleteByRefreshToken(refreshToken)
   }
 
-  private async createNewSession(userId: number, role: UserRole) {
-    const accessPayload: JwtAccessPayload = { userId, role }
-    const refreshPayload: JwtRefreshPayload = { userId }
+  private async createNewSession(user: User, role: UserRole) {
+    const accessPayload: JwtAccessPayload = { userId: user.id, role }
+    const refreshPayload: JwtRefreshPayload = { userId: user.id }
     const accessToken = this.jwtService.sign(accessPayload)
     const refreshToken = this.jwtService.sign(refreshPayload, this.jwtRefreshSignOptions)
     const userSession = new UserSession()
-    userSession.userId = userId
+    userSession.user = user
     userSession.refreshToken = refreshToken
     await this.userSessionsRepository.save(userSession)
     return { accessToken, refreshToken }

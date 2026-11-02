@@ -8,7 +8,7 @@ export class UserSessionsRepository {
   constructor(@InjectRepository(UserSession) private readonly repository: Repository<UserSession>) {}
 
   findByRefreshToken(refreshToken: string) {
-    return this.repository.findOneBy({ refreshToken })
+    return this.repository.findOne({ where: { refreshToken }, relations: { user: true } })
   }
 
   deleteByRefreshToken(refreshToken: string) {
@@ -16,7 +16,7 @@ export class UserSessionsRepository {
   }
 
   deleteAllByUserId(userId: number) {
-    return this.repository.delete({ userId })
+    return this.repository.delete({ user: { id: userId } })
   }
 
   save(userSession: UserSession) {
