@@ -10,7 +10,7 @@ export class User {
   @PrimaryGeneratedColumn()
   id: number
 
-  @Column({ unique: true, length: 50 })
+  @Column({ unique: true, length: 30 })
   username: string
 
   @Column({ unique: true })
