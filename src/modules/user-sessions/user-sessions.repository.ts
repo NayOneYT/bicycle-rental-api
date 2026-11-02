@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
 import { UserSession } from "@/database/entities/user-sessions.entity.js"
-import { Repository } from "typeorm"
+import { EntityManager, Repository } from "typeorm"
 
 @Injectable()
 export class UserSessionsRepository {
@@ -15,8 +15,8 @@ export class UserSessionsRepository {
     return this.repository.delete({ refreshToken })
   }
 
-  deleteAllByUserId(userId: number) {
-    return this.repository.delete({ user: { id: userId } })
+  deleteAllByUserId(userId: number, manager: EntityManager) {
+    return manager.delete(UserSession, { user: { id: userId } })
   }
 
   save(userSession: UserSession) {

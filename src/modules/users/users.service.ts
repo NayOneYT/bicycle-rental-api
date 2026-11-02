@@ -4,14 +4,15 @@ import { UserSessionsRepository } from "../user-sessions/user-sessions.repositor
 import { CreateUserDto, FindUsersDto, FindUserDto, UpdateUserDto } from "./dto/index.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { User } from "@/database/entities/user.entity.js"
-import { EntityManager } from "typeorm"
+import { DataSource, EntityManager } from "typeorm"
 import { hashPassword } from "@/shared/utils/index.js"
 
 @Injectable()
 export class UsersService {
   constructor(
     private readonly usersRepository: UsersRepository,
-    private readonly userSessionsRepository: UserSessionsRepository
+    private readonly userSessionsRepository: UserSessionsRepository,
+    private readonly dataSource: DataSource
   ) {}
 
   async create(dto: CreateUserDto) {
@@ -55,29 +56,30 @@ export class UsersService {
   async update(id: number, dto: UpdateUserDto) {
     const values = Object.values(dto).filter((value) => value)
     if (values.length === 0) throw new AppError(AppErrorType.BadRequest, "Data for the update was not provided")
-    const user = await this.usersRepository.findById(id)
-    if (!user) throw new AppError(AppErrorType.NotFound, "User not found")
-    const [userWithThisUsername, userWithThisEmail] = await Promise.all([
-      dto.username ? this.usersRepository.findByUsername(dto.username) : null,
-      dto.email ? this.usersRepository.findByEmail(dto.email) : null
-    ])
-    if (userWithThisUsername && id !== userWithThisUsername.id) {
-      const message = "This username is taken"
-      throw new AppError(AppErrorType.Conflict, message, { username: message })
-    }
-    if (userWithThisEmail && id !== userWithThisEmail.id) {
-      const message = "This email is taken"
-      throw new AppError(AppErrorType.Conflict, message, { email: message })
-    }
-    if (dto.username) user.username = dto.username
-    if (dto.email) user.email = dto.email
-    if (dto.password) {
-      user.passwordHash = await hashPassword(dto.password)
-      // TODO: wrap the deletion of sessions and the user update in a transaction
-      await this.userSessionsRepository.deleteAllByUserId(id)
-    }
-    if (dto.role) user.role = dto.role
-    return this.usersRepository.save(user)
+    return this.dataSource.transaction(async (manager) => {
+      const user = await this.usersRepository.findById(id, manager)
+      if (!user) throw new AppError(AppErrorType.NotFound, "User not found")
+      const [userWithThisUsername, userWithThisEmail] = await Promise.all([
+        dto.username ? this.usersRepository.findByUsername(dto.username) : null,
+        dto.email ? this.usersRepository.findByEmail(dto.email) : null
+      ])
+      if (userWithThisUsername && id !== userWithThisUsername.id) {
+        const message = "This username is taken"
+        throw new AppError(AppErrorType.Conflict, message, { username: message })
+      }
+      if (userWithThisEmail && id !== userWithThisEmail.id) {
+        const message = "This email is taken"
+        throw new AppError(AppErrorType.Conflict, message, { email: message })
+      }
+      if (dto.username) user.username = dto.username
+      if (dto.email) user.email = dto.email
+      if (dto.password) {
+        user.passwordHash = await hashPassword(dto.password)
+        await this.userSessionsRepository.deleteAllByUserId(id, manager)
+      }
+      if (dto.role) user.role = dto.role
+      return this.usersRepository.save(user, manager)
+    })
   }
 
   async delete(id: number) {

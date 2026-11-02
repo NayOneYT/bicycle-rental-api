@@ -31,8 +31,8 @@ export class UsersRepository {
     })
   }
 
-  save(user: User) {
-    return this.repository.save(user)
+  save(user: User, manager?: EntityManager) {
+    return manager ? manager.save(User, user) : this.repository.save(user)
   }
 
   deleteById(id: number) {
