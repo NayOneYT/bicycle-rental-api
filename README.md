@@ -1,132 +1,325 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+<div align="center">
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+# Bicycle Rental API
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![NodeJS](https://img.shields.io/badge/node.js-%236DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+![TypeORM](https://img.shields.io/badge/TypeORM-%23FE0803.svg?style=for-the-badge&logo=typeorm&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-%234B3263.svg?style=for-the-badge&logo=eslint&logoColor=white)
+![Prettier](https://img.shields.io/badge/prettier-%23192a32.svg?style=for-the-badge&logo=prettier&logoColor=dc524a)
+![Swagger](https://img.shields.io/badge/Swagger-%2385EA2D.svg?style=for-the-badge&logo=swagger&logoColor=black)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 
-## Description
+</div>
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Описание
 
-## Project setup
+REST API для сервиса проката велосипедов.
 
-```bash
-$ npm install
+### Технический стек:
+
+- Язык программирования - TypeScript;
+- Среда выполнения - Node.js;
+- Фреймворк - NestJS;
+- База данных (далее - БД) & ORM - PostgreSQL & TypeORM;
+- Библиотека для сидинга БД - typeorm-extension;
+- Аутентификация & авторизация - PassportJS;
+- Валидация входных данных - class-validator;
+- Единообразие и качество кода - ESLint & Prettier;
+- Документация и проверка REST API - Swagger (OpenAPI);
+- Управление и настройка Git-хуков - Husky;
+- Контейнеризация и окружение - Docker.
+
+### Основные возможности:
+
+- Регистрация новых клиентов;
+- Аутентификация на основе JWT-токенов (access + refresh);
+- Разделенный доступ к ресурсам (все / клиенты / администраторы (далее - админы));
+- Просмотр клиентов (пагинация + фильтры) - админы;
+- Управление клиентами - админы;
+- Просмотр велосипедов (пагинация + фильтры) - все;
+- Управление велосипедами - админы;
+- Просмотр прокатов (пагинация + фильтры) - админы;
+- Просмотр своих прокатов (пагинация + фильтры) - клиенты.
+- Создание / отклонение прокатов - клиенты;
+- Выдача / приемка велосипедов (управление прокатами) - админы;
+- Оставление отзывов на прокат - клиенты;
+- Просмотр отзывов на велосипеды - все.
+
+_Подробнее в секции [Функциональные возможности](#функциональные-возможности)._
+
+## Начало работы
+
+### Требования к окружению
+
+- Git
+- Docker
+
+_+ Если ваша цель - работать над этим проектом:_
+
+- Node.js + npm
+
+### Процесс установки
+
+1. **Откройте терминал и переместитесь в директорию, в которую хотите склонировать проект:**
+
+```
+cd путь/к/папке
 ```
 
-## Compile and run the project
+2. **Склонируйте репозиторий:**
 
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+```
+git clone https://github.com/NayOneYT/bicycle-rental-api
 ```
 
-## Run tests
+3. **Перейдите в директорию проекта:**
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+```
+cd bicycle-rental-api
 ```
 
-## Deployment
+4. **Скопируйте и заполните .env по его шаблону:**
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+```
+copy .env.example .env
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+_Подробнее о .env рассказано в секции [Переменные окружения](#переменные-окружения)._
 
-## Observability
+5. **Если ваша цель - работать над этим проектом, то установите зависимости:**
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
+```
+npm i
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+## Запуск
 
-Or do it by hand:
+Запуск приложения предоставлен в двух вариантах:
 
-```bash
-$ npm install @nestjs/observe
+1. **Обычный запуск (для продакшена):**
+
+```
+docker compose -f compose.prod.yaml up -d --build
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+_При дальнейших запусках флаг --build не обязателен._
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+2. **Запуск с автообновлением файлов (для разработки):**
 
-## Resources
+```
+docker compose -f compose.dev.yaml up -d --build
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+_При дальнейших запусках флаг --build не обязателен._
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Переменные окружения
 
-## Support
+#### PORT
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Порт, на котором работает приложение. По умолчанию 3000.
 
-## Stay in touch
+### DATABASE
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Переменные окружения в этом блоке нужны для работы с БД.
 
-## License
+#### DATABASE_HOST
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Хост БД, при использовании Docker в качестве окружения в compose подставляется значение db (т. к. db - имя сервиса с БД в этом compose). По умолчанию localhost.
+
+#### DATABASE_PORT
+
+Порт на вашем компьютере, на котором будет работать БД. По умолчанию 5432.
+
+#### DATABASE_USERNAME
+
+Имя пользователя БД, от имени которого будут выполнятся операции. По умолчанию rental_user.
+
+#### DATABASE_PASSWORD
+
+Пароль пользователя БД, от имени которого будут выполнятся операции. По умолчанию password **(ИСПОЛЬЗОВАТЬ ЗНАЧЕНИЕ ПО УМОЛЧАНИЮ ТОЛЬКО ПРИ РАЗРАБОТКЕ)**.
+
+#### DATABASE_NAME
+
+Название БД. По умолчанию bicycle-rental-api.
+
+### JWT
+
+Переменные окружения в этом блоке нужны для работы аутентификации и авторизации.
+
+#### JWT_ACCESS_SECRET
+
+Секретный ключ для генерации и проверки access-токенов. Один из хороших вариантов создания ключа - сгенерировать его, к примеру, в терминале:
+
+```
+openssl rand -hex 32
+```
+
+#### JWT_REFRESH_SECRET
+
+Аналогично предыдущему ключу, разница только в том, что он используется для генерации и проверки refresh-токенов.
+
+### ADMIN
+
+Переменные окружения в этом блоке описывают то, с какими данными будет создан первый админ.
+
+#### ADMIN_USERNAME
+
+Соответствует полю username.
+
+#### ADMIN_EMAIL
+
+Соответствует полю email.
+
+#### ADMIN_PASSWORD
+
+Пароль, в БД будет храниться в зашифрованном виде.
+
+## Функциональные возможности
+
+### Аутентификация
+
+Аутентификация реализована с помощью access-токена с коротким временем жизни, его обновление происходит с помощью refresh-токена, который также обновляется при обновлении access-токена. refresh-токены хранятся в сущности UserSession, см. [Сущности](#сущности).
+
+### Валидация входных данных
+
+Для валидации входных данных используется ValidationPipe со следующими настроками: whitelist: true, forbidNonWhitelisted: true, transform: true. В случае ошибки выбрасывается ошибка кастомного класса - ValidationError. Этот класс реализован для того, чтобы формировать понятные пользователю ответы, и указывать, в каком конкретно поле ошибка.
+
+### Выбрасывание ошибок
+
+Для выбрасывания ошибок используется кастомный класс - AppError, его конструктор принимает:
+
+1. type - тип ошибки из enum'а AppErrorType, например AppErrorType.NotFound;
+2. message - описание ошибки, например "User not found";
+3. details - необязательный объект с деталями ошибки.
+
+### Единый JSON-формат ответов при ошибках
+
+Для обработки всех исключений реализован AllExceptionsFilter. Он умеет обратывать ошибки классов: ValidationError, AppError, HttpException. Остальные ошибки обрабатываются как ошибки сервера и рекурсивно обрабатываются с помощью new InternalServerErrorException() (попадает под наследование от HttpException).
+При ошибке клиент получает ответ в следующем виде:
+
+```
+{
+  "statusCode": 404,
+  "error": "Not Found",
+  "message": "User not found",
+  "details": null,
+  "path": "/api/users/find-one?id=123",
+  "timestamp": "2026-11-02T09:41:15.211Z"
+}
+```
+
+### Сущности
+
+Всего реализовано 5 сущностей:
+
+1. **User (users)** - Сущность клиента. Содержит поля:
+
+- id - автоинкремент;
+- username - уникальное строковое поле, максимальная длина - 30 символов (ограничение на уровне БД);
+- email - уникальное строковое поле;
+- passwordHash (password_hash) - строковое поле;
+- role - enum поле, реализованы роли: Admin (админ), User (клиент).
+
+2. **UserSession (user_sessions)** - Сущность клиентской сессии, существующая для серверной инвалидации. Содержит поля:
+
+- id - автоинкремент;
+- user (user_id) - связь многие к одному с сущностью User, не может быть NULL, при удалении клиента удаляются и его сессии;
+- refreshToken (refresh_token) - уникальное строковое поле, хранит токен для обновления access-токена по его истечению.
+
+3. **Bicycle (bicycles)** - Сущность велосипеда. Содержит поля:
+
+- id - автоинкремент;
+- model - строковое поле;
+- location - строковое поле;
+- status - enum поле, реализованы статусы: Available (доступен), Rented (сдан в прокат);
+- pricePerHour (price_per_hour) - числовое поле с фиксированной точностью (decimal), максимальное количество цифр - 4, количество знаков после запятой - 2, должно быть больше нуля (ограничения на уровне БД);
+- createdAt (created_at) - таймстамп с таймзоной (timestamptz);
+- updatedAt (updated_at) - таймстамп с таймзоной (timestamptz).
+
+4. **Rental (rentals)** - Сущность проката. Содержит поля:
+
+- id - автоинкремент;
+- user (user_id) - связь многие к одному с сущностью User, не может быть NULL;
+- bicycle (bicycle_id) - связь многие к одному с сущностью Bicycle, не может быть NULL;
+- startTime (start_time) - таймстамп с таймзоной (timestamptz);
+- endTime (end_time) - таймстамп с таймзоной (timestamptz);
+- status - enum поле, реализованы статусы: Active (начнется в будущем / уже начата), Completed (успешно завершена), Cancelled (отменена).
+- createdAt (created_at) - таймстамп с таймзоной (timestamptz);
+- updatedAt (updated_at) - таймстамп с таймзоной (timestamptz).
+
+5. **Review (reviews)** - Сущность отзыва на прокат. Содержит поля:
+
+- id - автоинкремент;
+- rental (rental_id) - связь один к одному с сущностью Rental, не может быть NULL (можно оставить только 1 отзыв на конкретный прокат);
+- rating - целочисленное поле, рейтинг должен быть от 1 до 5 включительно (ограничение на уровне БД);
+- comment - строковое поле, максимальная длина - 500 символов (ограничение на уровне БД);
+- createdAt (created_at) - таймстамп с таймзоной (timestamptz);
+- updatedAt (updated_at) - таймстамп с таймзоной (timestamptz).
+
+### Эндпоинты
+
+Работа всех эндпоинтов задокументированна в Swagger, адрес: http://localhost:3000/api/docs (если вы меняли PORT в .env - подставьте его сюда вместо 3000).
+
+В скобках указан уровень доступа.
+
+#### Auth (все):
+
+1. **POST /api/auth/register** - регистрация клиента;
+2. **POST /api/auth/login** - аутентификация в сервисе, возвращает access и refresh токены;
+3. **POST /api/auth/refresh** - обновление access и refresh токенов по валидному refresh-токену (старый refresh-токен инвалидируется);
+4. **POST /api/auth/logout** - выход из системы (серверная инвалидация refresh-токена).
+
+#### Users (админы):
+
+1. **POST /api/users** - создание клиента;
+2. **GET /api/users** - просмотр клиентов;
+3. **GET /api/users/find-one** - поиск клиента;
+4. **PATCH /api/users/{id}** - обновление данных о клиенте. Если обновляется пароль - все сессии этого клиента удаляются;
+5. **DELETE /api/users/{id}** - удаление клиента.
+
+#### Bicycles:
+
+1. **GET /api/bicycles (все)** - просмотр велосипедов;
+2. **POST /api/bicycles (админы)** - создание велосипеда;
+3. **PATCH /api/bicycles/{id} (админы)** - обновление данных о велосипеде;
+4. **DELETE /api/bicycles/{id} (админы)** - удаление велосипеда.
+
+#### Rentals:
+
+1. **GET /api/rentals (админы)** - просмотр прокатов;
+2. **GET /api/rentals/my (клиенты)** - просмотр своих прокатов;
+3. **POST /api/rentals (клиенты)** - бронирование велосипеда (сейчас или в будущем);
+4. **PATCH /api/rentals/{id}/cancel (клиенты)** - отменить свой неначатый прокат;
+5. **PATCH /api/rentals/{id}/start (админы)** - начать прокат (вызывается при выдаче клиенту велосипеда);
+6. **PATCH /api/rentals/{id}/complete (админы)** - завершить прокат (вызывается при возврате велосипеда клиентом).
+
+#### Reviews:
+
+1. **GET /api/bicycles/{bicycleId}/reviews (все)** - просмотр отзывов на велосипед;
+2. **POST /api/rentals/{rentalId/review} (клиенты)** - оставить отзыв на свой завершенный прокат.
+
+### Известные проблемы, требующие решения
+
+- Отсутствует валидация .env;
+- Ошибки вложенных полей при ошибке валидации не обрабатываются, вместо них в details родительскому полю присвается "children error";
+- Нет возможности войти в аккаунт используя его email (только username);
+- В Swagger примеры заполнения большинства полей сырые, например "password": "string";
+- Отсутствует минимальное время аренды;
+- Тип многих столбцов в БД не указан явно, вместо интуитивности лучше явно описать их;
+- Почти везде сервисы и репозитории ожидают тот же dto что и их контроллер, лучше описывать конкретные интерфейсы ожидаемых данных;
+- Есть функции, принимающие 3 и более параметров. Вместо этого для них стоит описать интерфейс, содержащий эти параметры.
+- В Swagger почти нигде нет примеров ответов при ошибке/успехе конкретного эндпоинта.
+
+### Возможные улучшения
+
+- Покрытие проекта unit & e2e тестами.
+
+<div align="center">
+    <b>
+        Разработчик: <a href="https://github.com/NayOneYT">NayOne</a><br>
+        По всем вопросам обращаться в <a href="https://t.me/Ivoshen">Telegram</a>
+    </b>
+</div>
