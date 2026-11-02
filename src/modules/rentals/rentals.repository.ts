@@ -16,6 +16,14 @@ export class RentalsRepository {
     })
   }
 
+  findPreviousRentalForBicycle(bicycleId: number, startTime: Date, manager: EntityManager) {
+    return manager.find(Rental, {
+      where: { bicycle: { id: bicycleId }, startTime: LessThan(startTime) },
+      order: { startTime: "DESC" },
+      take: 1
+    })
+  }
+
   findMany(dto: FindRentalsDto, userId?: number) {
     return this.repository.find({
       where: {

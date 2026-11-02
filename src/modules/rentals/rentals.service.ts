@@ -64,6 +64,19 @@ export class RentalsService {
       if (rental.user.id !== userId) throw new AppError(AppErrorType.Forbidden, "You can only cancel your own rentals.")
       if (rental.status !== RentalStatus.Active)
         throw new AppError(AppErrorType.Conflict, "Only active rentals can be cancelled.")
+      const [previousRental] = await this.rentalsRepository.findPreviousRentalForBicycle(
+        rental.bicycle.id,
+        rental.startTime,
+        manager
+      )
+      const now = new Date()
+      if (
+        now >= rental.startTime &&
+        now <= rental.endTime &&
+        previousRental?.status !== RentalStatus.Active &&
+        rental.bicycle.status === BicycleStatus.Rented
+      )
+        throw new AppError(AppErrorType.Conflict, "An active rental cannot be cancelled.")
       rental.status = RentalStatus.Cancelled
       await this.rentalsRepository.save(rental, manager)
     })
