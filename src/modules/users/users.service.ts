@@ -6,7 +6,7 @@ import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { hashPassword } from "@/shared/utils/index.js"
 
 import { UserSessionsRepository } from "../user-sessions/user-sessions.repository.js"
-import { CreateUserDto, FindUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
+import { CreateUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
 import { UsersRepository } from "./users.repository.js"
 
 @Injectable()
@@ -38,15 +38,8 @@ export class UsersService {
     return this.usersRepository.save(user)
   }
 
-  async findOne(dto: FindUserDto) {
-    const params = Object.values(dto).filter((value) => value)
-    if (params.length === 0 || params.length > 1)
-      throw new AppError(AppErrorType.BadRequest, "You need to specify one query parameter")
-    const user = dto.id
-      ? await this.usersRepository.findById(dto.id)
-      : dto.username
-        ? await this.usersRepository.findByUsername(dto.username)
-        : await this.usersRepository.findByEmail(dto.email!)
+  async findOne(id: number) {
+    const user = await this.usersRepository.findById(id)
     if (!user) throw new AppError(AppErrorType.NotFound, "User not found")
     return user
   }

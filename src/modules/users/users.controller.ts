@@ -15,7 +15,7 @@ import {
 import { ApiBearerAuth } from "@nestjs/swagger"
 
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
-import { CreateUserDto, FindUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
+import { CreateUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
 import { UsersService } from "./users.service.js"
 
 @Controller("users")
@@ -33,10 +33,10 @@ export class UsersController {
 
   @ApiBearerAuth()
   @UseGuards(JwtAccessGuard, AdminGuard)
-  @Get("find-one")
-  async findOne(@Query() dto: FindUserDto) {
+  @Get(":id")
+  async findOne(@Param("id", ParseIntPipe) id: number) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { passwordHash, ...user } = await this.usersService.findOne(dto)
+    const { passwordHash, ...user } = await this.usersService.findOne(id)
     return { user }
   }
 
