@@ -32,7 +32,7 @@ export class AuthController {
   @UseGuards(JwtRefreshGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post("logout")
-  logout(@Body() dto: LogoutDto) {
-    return this.authService.logout(dto.refreshToken)
+  async logout(@Body() dto: LogoutDto) {
+    await this.authService.logout(dto.refreshToken)
   }
 }

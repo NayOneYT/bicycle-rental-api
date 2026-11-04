@@ -52,7 +52,7 @@ export class AuthService {
   }
 
   logout(refreshToken: string) {
-    this.userSessionsRepository.deleteByRefreshToken(refreshToken)
+    return this.userSessionsRepository.deleteByRefreshToken(refreshToken)
   }
 
   private async createNewSession(user: User, role: UserRole) {
