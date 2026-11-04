@@ -19,19 +19,19 @@ export class ReviewsService {
     private readonly rentalsService: RentalsService
   ) {}
 
-  async findMany(bicycleId: number, dto: FindBicycleReviewsDto) {
+  async findMany(dto: FindBicycleReviewsDto) {
     return this.dataSource.transaction(async (manager) => {
-      const bicycle = await this.bicyclesService.findOne(bicycleId, manager)
+      const bicycle = await this.bicyclesService.findOne(dto.bicycleId, manager)
       if (!bicycle) throw new AppError(AppErrorType.NotFound, "Bicycle not found")
-      return this.reviewsRepository.findByBicycleId(bicycleId, dto)
+      return this.reviewsRepository.findByBicycleId(dto.bicycleId, dto)
     })
   }
 
-  async create(userId: number, rentalId: number, dto: CreateReviewDto) {
+  async create(userId: number, dto: CreateReviewDto) {
     return this.dataSource.transaction(async (manager) => {
       const [rental, existingReview] = await Promise.all([
-        this.rentalsService.findOne(rentalId, manager),
-        this.reviewsRepository.findByRentalId(rentalId, manager)
+        this.rentalsService.findOne(dto.rentalId, manager),
+        this.reviewsRepository.findByRentalId(dto.rentalId, manager)
       ])
       if (!rental) throw new AppError(AppErrorType.NotFound, "Rental not found")
       if (rental.user.id !== userId)

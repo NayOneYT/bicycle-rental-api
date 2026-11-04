@@ -1,6 +1,8 @@
 import { Type } from "class-transformer"
 import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
 
+import { IsId } from "@/shared/decorators/is-id.decorator.js"
+
 import { IsRating } from "../decorators/is-rating.decorator.js"
 
 enum SortField {
@@ -14,6 +16,10 @@ enum SortOrder {
 }
 
 export class FindBicycleReviewsDto {
+  @Type(() => Number)
+  @IsId()
+  bicycleId: number
+
   @IsOptional()
   @IsRating()
   rating?: number
