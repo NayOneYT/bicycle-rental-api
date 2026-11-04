@@ -12,11 +12,12 @@ import {
   Req,
   UseGuards
 } from "@nestjs/common"
-import { RentalsService } from "./rentals.service.js"
 import { ApiBearerAuth } from "@nestjs/swagger"
+
+import { JwtAccessRequestUser } from "../auth-security/auth-security.types.js"
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { CreateRentalDto, FindRentalsDto } from "./dto/index.js"
-import { JwtAccessRequestUser } from "../auth-security/auth-security.types.js"
+import { RentalsService } from "./rentals.service.js"
 
 @Controller("rentals")
 export class RentalsController {

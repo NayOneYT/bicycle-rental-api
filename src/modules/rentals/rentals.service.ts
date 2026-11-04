@@ -1,12 +1,14 @@
 import { Injectable } from "@nestjs/common"
-import { RentalsRepository } from "./rentals.repository.js"
-import { CreateRentalDto, FindRentalsDto } from "./dto/index.js"
-import { Rental, RentalStatus } from "@/database/entities/rental.entity.js"
 import { DataSource, EntityManager } from "typeorm"
+
+import { BicycleStatus } from "@/database/entities/bicycle.entity.js"
+import { Rental, RentalStatus } from "@/database/entities/rental.entity.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
+
 import { BicyclesService } from "../bicycles/bicycles.service.js"
 import { UsersService } from "../users/users.service.js"
-import { BicycleStatus } from "@/database/entities/bicycle.entity.js"
+import { CreateRentalDto, FindRentalsDto } from "./dto/index.js"
+import { RentalsRepository } from "./rentals.repository.js"
 
 @Injectable()
 export class RentalsService {

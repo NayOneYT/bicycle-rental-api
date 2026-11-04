@@ -1,7 +1,9 @@
-import { Rental, RentalStatus } from "@/database/entities/rental.entity.js"
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
 import { EntityManager, LessThan, MoreThan, MoreThanOrEqual, Not, Repository } from "typeorm"
+
+import { Rental, RentalStatus } from "@/database/entities/rental.entity.js"
+
 import { FindRentalsDto } from "./dto/find-rentals.dto.js"
 
 @Injectable()

@@ -1,5 +1,6 @@
-import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
 import { Type } from "class-transformer"
+import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
+
 import { IsRating } from "../decorators/is-rating.decorator.js"
 
 enum SortField {

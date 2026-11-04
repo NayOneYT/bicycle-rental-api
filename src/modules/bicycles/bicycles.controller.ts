@@ -12,10 +12,11 @@ import {
   Query,
   UseGuards
 } from "@nestjs/common"
+import { ApiBearerAuth } from "@nestjs/swagger"
+
+import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { BicyclesService } from "./bicycles.service.js"
 import { CreateBicycleDto, FindBicyclesDto } from "./dto/index.js"
-import { ApiBearerAuth } from "@nestjs/swagger"
-import { JwtAccessGuard, AdminGuard } from "../auth-security/guards/index.js"
 import { UpdateBicycleDto } from "./dto/update-bicycle.dto.js"
 
 @Controller("bicycles")

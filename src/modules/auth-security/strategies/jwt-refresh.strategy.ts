@@ -1,10 +1,12 @@
-import { ExtractJwt, Strategy } from "passport-jwt"
-import { PassportStrategy } from "@nestjs/passport"
 import { Injectable } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
-import { JwtRefreshPayload, JwtRefreshRequestUser } from "../auth-security.types.js"
-import { UserSessionsRepository } from "../../user-sessions/user-sessions.repository.js"
+import { PassportStrategy } from "@nestjs/passport"
+import { ExtractJwt, Strategy } from "passport-jwt"
+
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
+
+import { UserSessionsRepository } from "../../user-sessions/user-sessions.repository.js"
+import { JwtRefreshPayload, JwtRefreshRequestUser } from "../auth-security.types.js"
 
 @Injectable()
 export class JwtRefreshStrategy extends PassportStrategy(Strategy, "jwt-refresh") {

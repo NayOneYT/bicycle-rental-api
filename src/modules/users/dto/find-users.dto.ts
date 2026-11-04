@@ -1,6 +1,7 @@
-import { UserRole } from "@/database/entities/user.entity.js"
 import { Type } from "class-transformer"
 import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
+
+import { UserRole } from "@/database/entities/user.entity.js"
 
 export class FindUsersDto {
   @IsOptional()

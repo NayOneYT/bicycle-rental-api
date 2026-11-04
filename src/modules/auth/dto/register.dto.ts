@@ -1,4 +1,4 @@
-import { IsUsername, IsEmail, IsPassword } from "@/shared/decorators/index.js"
+import { IsEmail, IsPassword, IsUsername } from "@/shared/decorators/index.js"
 
 export class RegisterDto {
   @IsUsername()

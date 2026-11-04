@@ -1,14 +1,16 @@
 import { Injectable } from "@nestjs/common"
-import { UsersService } from "../users/users.service.js"
-import { RegisterDto, LoginDto } from "./dto/index.js"
-import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
-import { User, UserRole } from "@/database/entities/user.entity.js"
-import bcrypt from "bcrypt"
-import { JwtService, JwtSignOptions } from "@nestjs/jwt"
 import { ConfigService } from "@nestjs/config"
+import { JwtService, JwtSignOptions } from "@nestjs/jwt"
+import bcrypt from "bcrypt"
+
+import { User, UserRole } from "@/database/entities/user.entity.js"
+import { UserSession } from "@/database/entities/user-sessions.entity.js"
+import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
+
 import { JwtAccessPayload, JwtRefreshPayload } from "../auth-security/auth-security.types.js"
 import { UserSessionsRepository } from "../user-sessions/user-sessions.repository.js"
-import { UserSession } from "@/database/entities/user-sessions.entity.js"
+import { UsersService } from "../users/users.service.js"
+import { LoginDto, RegisterDto } from "./dto/index.js"
 
 @Injectable()
 export class AuthService {

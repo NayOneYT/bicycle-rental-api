@@ -1,6 +1,7 @@
-import { IsEmail, IsPassword, IsUsername } from "@/shared/decorators/index.js"
 import { IsEnum, IsOptional } from "class-validator"
+
 import { UserRole } from "@/database/entities/user.entity.js"
+import { IsEmail, IsPassword, IsUsername } from "@/shared/decorators/index.js"
 
 export class UpdateUserDto {
   @IsOptional()

@@ -1,9 +1,10 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Query, Req, UseGuards } from "@nestjs/common"
-import { ReviewsService } from "./reviews.service.js"
-import { FindBicycleReviewsDto, CreateReviewDto } from "./dto/index.js"
 import { ApiBearerAuth } from "@nestjs/swagger"
-import { JwtAccessGuard } from "../auth-security/guards/jwt-access.guard.js"
+
 import { JwtAccessRequestUser } from "../auth-security/auth-security.types.js"
+import { JwtAccessGuard } from "../auth-security/guards/jwt-access.guard.js"
+import { CreateReviewDto, FindBicycleReviewsDto } from "./dto/index.js"
+import { ReviewsService } from "./reviews.service.js"
 
 @Controller()
 export class ReviewsController {

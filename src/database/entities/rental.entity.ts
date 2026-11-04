@@ -1,14 +1,15 @@
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
+  Entity,
+  JoinColumn,
   ManyToOne,
-  JoinColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from "typeorm"
-import { User } from "./user.entity.js"
+
 import { Bicycle } from "./bicycle.entity.js"
+import { User } from "./user.entity.js"
 
 export enum RentalStatus {
   Active = "Active",

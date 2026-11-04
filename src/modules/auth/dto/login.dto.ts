@@ -1,4 +1,4 @@
-import { IsUsername, IsPassword } from "@/shared/decorators/index.js"
+import { IsPassword, IsUsername } from "@/shared/decorators/index.js"
 
 export class LoginDto {
   @IsUsername()

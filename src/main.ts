@@ -1,8 +1,9 @@
-import { NestFactory } from "@nestjs/core"
-import { AppModule } from "./app.module.js"
 import { ValidationPipe } from "@nestjs/common"
-import { ValidationError } from "./shared/errors/validation.error.js"
+import { NestFactory } from "@nestjs/core"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
+
+import { AppModule } from "./app.module.js"
+import { ValidationError } from "./shared/errors/validation.error.js"
 
 const SWAGGER_DESCRIPTION = `
 <h2>REST API для сервиса проката велосипедов.</h2>

@@ -1,7 +1,9 @@
-import { Review } from "@/database/entities/review.entity.js"
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
 import { EntityManager, Repository } from "typeorm"
+
+import { Review } from "@/database/entities/review.entity.js"
+
 import { FindBicycleReviewsDto } from "./dto/index.js"
 
 @Injectable()

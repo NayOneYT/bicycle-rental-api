@@ -1,8 +1,9 @@
-import { Controller, Post, Body, UseGuards, Req, HttpStatus, HttpCode } from "@nestjs/common"
-import { RegisterDto, LoginDto, RefreshDto, LogoutDto } from "./dto/index.js"
-import { AuthService } from "./auth.service.js"
-import { JwtRefreshGuard } from "../auth-security/guards/jwt-refresh.guard.js"
+import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from "@nestjs/common"
+
 import { JwtRefreshRequestUser } from "../auth-security/auth-security.types.js"
+import { JwtRefreshGuard } from "../auth-security/guards/jwt-refresh.guard.js"
+import { AuthService } from "./auth.service.js"
+import { LoginDto, LogoutDto, RefreshDto, RegisterDto } from "./dto/index.js"
 
 @Controller("auth")
 export class AuthController {

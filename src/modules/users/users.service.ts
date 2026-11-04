@@ -1,11 +1,13 @@
 import { Injectable } from "@nestjs/common"
-import { UsersRepository } from "./users.repository.js"
-import { UserSessionsRepository } from "../user-sessions/user-sessions.repository.js"
-import { CreateUserDto, FindUsersDto, FindUserDto, UpdateUserDto } from "./dto/index.js"
-import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
-import { User } from "@/database/entities/user.entity.js"
 import { DataSource, EntityManager } from "typeorm"
+
+import { User } from "@/database/entities/user.entity.js"
+import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 import { hashPassword } from "@/shared/utils/index.js"
+
+import { UserSessionsRepository } from "../user-sessions/user-sessions.repository.js"
+import { CreateUserDto, FindUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
+import { UsersRepository } from "./users.repository.js"
 
 @Injectable()
 export class UsersService {

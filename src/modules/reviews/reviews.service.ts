@@ -1,12 +1,14 @@
 import { Injectable } from "@nestjs/common"
-import { ReviewsRepository } from "./reviews.repository.js"
-import { CreateReviewDto, FindBicycleReviewsDto } from "./dto/index.js"
 import { DataSource } from "typeorm"
-import { BicyclesService } from "../bicycles/bicycles.service.js"
-import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
-import { RentalsService } from "../rentals/rentals.service.js"
+
 import { RentalStatus } from "@/database/entities/rental.entity.js"
 import { Review } from "@/database/entities/review.entity.js"
+import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
+
+import { BicyclesService } from "../bicycles/bicycles.service.js"
+import { RentalsService } from "../rentals/rentals.service.js"
+import { CreateReviewDto, FindBicycleReviewsDto } from "./dto/index.js"
+import { ReviewsRepository } from "./reviews.repository.js"
 
 @Injectable()
 export class ReviewsService {

@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
-import { UserSession } from "@/database/entities/user-sessions.entity.js"
 import { EntityManager, Repository } from "typeorm"
+
+import { UserSession } from "@/database/entities/user-sessions.entity.js"
 
 @Injectable()
 export class UserSessionsRepository {

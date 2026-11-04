@@ -1,6 +1,8 @@
 import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common"
-import { JwtAccessRequestUser } from "../auth-security.types.js"
+
 import { UserRole } from "@/database/entities/user.entity.js"
+
+import { JwtAccessRequestUser } from "../auth-security.types.js"
 
 @Injectable()
 export class AdminGuard implements CanActivate {

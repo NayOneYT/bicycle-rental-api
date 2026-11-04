@@ -1,9 +1,11 @@
 import { Injectable } from "@nestjs/common"
-import { BicyclesRepository } from "./bicycles.repository.js"
-import { FindBicyclesDto, CreateBicycleDto, UpdateBicycleDto } from "./dto/index.js"
+import { EntityManager } from "typeorm"
+
 import { Bicycle, BicycleStatus } from "@/database/entities/bicycle.entity.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
-import { EntityManager } from "typeorm"
+
+import { BicyclesRepository } from "./bicycles.repository.js"
+import { CreateBicycleDto, FindBicyclesDto, UpdateBicycleDto } from "./dto/index.js"
 
 @Injectable()
 export class BicyclesService {

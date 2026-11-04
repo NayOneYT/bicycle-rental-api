@@ -1,21 +1,22 @@
 import {
   Body,
   Controller,
-  Post,
-  UseGuards,
+  Delete,
   Get,
-  Query,
-  Patch,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseIntPipe,
-  Delete,
-  HttpCode,
-  HttpStatus
+  Patch,
+  Post,
+  Query,
+  UseGuards
 } from "@nestjs/common"
-import { UsersService } from "./users.service.js"
 import { ApiBearerAuth } from "@nestjs/swagger"
-import { JwtAccessGuard, AdminGuard } from "../auth-security/guards/index.js"
+
+import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { CreateUserDto, FindUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
+import { UsersService } from "./users.service.js"
 
 @Controller("users")
 export class UsersController {

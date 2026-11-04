@@ -1,7 +1,8 @@
-import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsPositive, IsString } from "class-validator"
-import { IsNotEmptyString } from "@/shared/decorators/is-not-empty-string.decorator.js"
 import { Type } from "class-transformer"
+import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsPositive, IsString } from "class-validator"
+
 import { BicycleStatus } from "@/database/entities/bicycle.entity.js"
+import { IsNotEmptyString } from "@/shared/decorators/is-not-empty-string.decorator.js"
 
 enum SortField {
   Status = "status",

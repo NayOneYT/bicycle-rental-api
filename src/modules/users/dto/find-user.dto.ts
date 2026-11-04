@@ -1,6 +1,7 @@
-import { IsOptional, IsInt, IsPositive } from "class-validator"
 import { Type } from "class-transformer"
-import { IsUsername, IsEmail } from "@/shared/decorators/index.js"
+import { IsInt, IsOptional, IsPositive } from "class-validator"
+
+import { IsEmail, IsUsername } from "@/shared/decorators/index.js"
 
 export class FindUserDto {
   @IsOptional()

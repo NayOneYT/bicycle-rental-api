@@ -1,7 +1,8 @@
 import { DataSource } from "typeorm"
 import { Seeder } from "typeorm-extension"
-import { User, UserRole } from "../entities/user.entity.js"
+
 import { hashPassword } from "../../shared/utils/index.js"
+import { User, UserRole } from "../entities/user.entity.js"
 
 export class AdminSeeder implements Seeder {
   public async run(dataSource: DataSource) {

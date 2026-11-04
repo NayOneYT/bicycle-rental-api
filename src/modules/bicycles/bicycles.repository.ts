@@ -1,7 +1,9 @@
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
-import { Bicycle, BicycleStatus } from "@/database/entities/bicycle.entity.js"
 import { EntityManager, Repository } from "typeorm"
+
+import { Bicycle, BicycleStatus } from "@/database/entities/bicycle.entity.js"
+
 import { FindBicyclesDto } from "./dto/index.js"
 
 @Injectable()

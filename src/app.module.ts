@@ -1,14 +1,15 @@
 import { Module } from "@nestjs/common"
 import { ConfigModule, ConfigService } from "@nestjs/config"
-import { TypeOrmModule } from "@nestjs/typeorm"
-import { entities } from "./database/entities/index.js"
 import { APP_FILTER } from "@nestjs/core"
+import { TypeOrmModule } from "@nestjs/typeorm"
+
+import { entities } from "./database/entities/index.js"
 import { AllExceptionFilter } from "./filters/all-exceptions.filter.js"
 import { AuthModule } from "./modules/auth/auth.module.js"
-import { UsersModule } from "./modules/users/users.module.js"
 import { BicyclesModule } from "./modules/bicycles/bicycles.module.js"
 import { RentalsModule } from "./modules/rentals/rentals.module.js"
 import { ReviewsModule } from "./modules/reviews/reviews.module.js"
+import { UsersModule } from "./modules/users/users.module.js"
 
 @Module({
   imports: [

@@ -1,5 +1,6 @@
-import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
 import { Type } from "class-transformer"
+import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
+
 import { RentalStatus } from "@/database/entities/rental.entity.js"
 import { IsDate } from "@/shared/decorators/index.js"
 

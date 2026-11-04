@@ -1,7 +1,9 @@
+import "dotenv/config"
+
 import { DataSource, DataSourceOptions } from "typeorm"
 import { SeederOptions } from "typeorm-extension"
+
 import { entities } from "./entities/index.js"
-import "dotenv/config"
 
 const options: DataSourceOptions & SeederOptions = {
   type: "postgres",

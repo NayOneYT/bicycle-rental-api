@@ -1,4 +1,5 @@
 import { IsOptional } from "class-validator"
+
 import { IsNotEmptyString, IsPrice } from "@/shared/decorators/index.js"
 
 export class UpdateBicycleDto {

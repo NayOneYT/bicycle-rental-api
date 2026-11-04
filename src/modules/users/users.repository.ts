@@ -1,7 +1,9 @@
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
-import { User } from "@/database/entities/user.entity.js"
 import { EntityManager, Repository } from "typeorm"
+
+import { User } from "@/database/entities/user.entity.js"
+
 import { FindUsersDto } from "./dto/index.js"
 
 @Injectable()

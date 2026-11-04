@@ -1,4 +1,4 @@
-import { IsId, IsDate } from "@/shared/decorators/index.js"
+import { IsDate, IsId } from "@/shared/decorators/index.js"
 
 export class CreateRentalDto {
   @IsId()
