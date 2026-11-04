@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common"
-import { ConfigService } from "@nestjs/config"
 import { JwtModule } from "@nestjs/jwt"
+
+import { appConfig } from "@/shared/app.config.js"
 
 import { AuthSecurityModule } from "../auth-security/auth-security.module.js"
 import { UserSessionsModule } from "../user-sessions/user-sessions.module.js"
@@ -11,12 +12,9 @@ import { AuthService } from "./auth.service.js"
 @Module({
   imports: [
     UsersModule,
-    JwtModule.registerAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow("JWT_ACCESS_SECRET"),
-        signOptions: { expiresIn: "5m" }
-      })
+    JwtModule.register({
+      secret: appConfig.jwt.access.secret,
+      signOptions: { expiresIn: appConfig.jwt.access.ttlSec }
     }),
     UserSessionsModule,
     AuthSecurityModule

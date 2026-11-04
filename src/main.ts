@@ -3,6 +3,7 @@ import { NestFactory } from "@nestjs/core"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
 
 import { AppModule } from "./app.module.js"
+import { appConfig } from "./shared/app.config.js"
 import { ValidationError } from "./shared/errors/validation.error.js"
 
 const SWAGGER_DESCRIPTION = `
@@ -49,6 +50,6 @@ async function bootstrap() {
     .build()
   const document = SwaggerModule.createDocument(app, config)
   SwaggerModule.setup("api/docs", app, document)
-  await app.listen(process.env.PORT ?? 3000)
+  await app.listen(appConfig.port)
 }
 await bootstrap()

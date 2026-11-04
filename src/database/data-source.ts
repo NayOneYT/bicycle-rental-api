@@ -1,17 +1,16 @@
-import "dotenv/config"
-
 import { DataSource, DataSourceOptions } from "typeorm"
 import { SeederOptions } from "typeorm-extension"
 
+import { appConfig } from "../shared/app.config.js"
 import { entities } from "./entities/index.js"
 
 const options: DataSourceOptions & SeederOptions = {
   type: "postgres",
-  host: process.env.DATABASE_HOST,
-  port: +!process.env.DATABASE_PORT,
-  username: process.env.DATABASE_USERNAME,
-  password: process.env.DATABASE_PASSWORD,
-  database: process.env.DATABASE_NAME,
+  host: appConfig.database.host,
+  port: appConfig.database.port,
+  username: appConfig.database.username,
+  password: appConfig.database.password,
+  database: appConfig.database.name,
   entities,
   migrations: ["src/database/migrations/*.ts"],
   seeds: ["src/database/seeds/*.ts"]

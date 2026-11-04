@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common"
-import { ConfigService } from "@nestjs/config"
 import { JwtService, JwtSignOptions } from "@nestjs/jwt"
 import bcrypt from "bcrypt"
 
 import { User, UserRole } from "@/database/entities/user.entity.js"
 import { UserSession } from "@/database/entities/user-sessions.entity.js"
+import { appConfig } from "@/shared/app.config.js"
 import { AppError, AppErrorType } from "@/shared/errors/app.error.js"
 
 import { JwtAccessPayload, JwtRefreshPayload } from "../auth-security/auth-security.types.js"
@@ -19,12 +19,11 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
-    configService: ConfigService,
     private readonly userSessionsRepository: UserSessionsRepository
   ) {
     this.jwtRefreshSignOptions = {
-      secret: configService.getOrThrow("JWT_REFRESH_SECRET"),
-      expiresIn: "30d"
+      secret: appConfig.jwt.refresh.secret,
+      expiresIn: appConfig.jwt.refresh.ttlSec
     }
   }
 
