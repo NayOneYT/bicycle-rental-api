@@ -1,4 +1,11 @@
-import { ArgumentsHost, Catch, ExceptionFilter, HttpException, InternalServerErrorException } from "@nestjs/common"
+import {
+  ArgumentsHost,
+  Catch,
+  ExceptionFilter,
+  HttpException,
+  InternalServerErrorException,
+  Logger
+} from "@nestjs/common"
 import { HttpAdapterHost } from "@nestjs/core"
 
 import { AppError } from "../shared/errors/app.error.js"
@@ -6,6 +13,8 @@ import { ValidationError } from "../shared/errors/validation.error.js"
 
 @Catch()
 export class AllExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger("AllExceptionFilter")
+
   constructor(private readonly httpAdapterHost: HttpAdapterHost) {}
 
   catch(exception: unknown, host: ArgumentsHost) {
@@ -36,7 +45,7 @@ export class AllExceptionFilter implements ExceptionFilter {
       message = exception.message
       details = null
     } else {
-      console.error(exception)
+      this.logger.error(exception)
       this.catch(new InternalServerErrorException(), host)
       return
     }
