@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { InjectRepository } from "@nestjs/typeorm"
-import { EntityManager, Repository } from "typeorm"
+import { EntityManager, ILike, Repository } from "typeorm"
 
 import { Bicycle, BicycleStatus } from "@/database/entities/bicycle.entity.js"
 
@@ -19,8 +19,8 @@ export class BicyclesRepository {
   findMany(dto: FindBicyclesDto) {
     return this.repository.findAndCount({
       where: {
-        ...(dto.model ? { model: dto.model } : {}),
-        ...(dto.location ? { location: dto.location } : {}),
+        ...(dto.model ? { model: ILike(`%${dto.model}%`) } : {}),
+        ...(dto.location ? { location: ILike(`%${dto.location}%`) } : {}),
         ...(dto.status ? { status: dto.status } : {})
       },
       take: dto.limit,
