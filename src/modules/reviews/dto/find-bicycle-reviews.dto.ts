@@ -5,11 +5,7 @@ import { IsId } from "@/shared/decorators/is-id.decorator.js"
 import { PaginationDto } from "@/shared/pagination/pagination.dto.js"
 
 import { IsRating } from "../decorators/is-rating.decorator.js"
-
-enum SortField {
-  Rating = "rating",
-  UpdatedAt = "updatedAt"
-}
+import { SortField } from "../reviews.types.js"
 
 export class FindBicycleReviewsDto extends PaginationDto {
   @Type(() => Number)

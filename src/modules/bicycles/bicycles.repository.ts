@@ -4,7 +4,7 @@ import { EntityManager, ILike, Repository } from "typeorm"
 
 import { Bicycle, BicycleStatus } from "@/database/entities/bicycle.entity.js"
 
-import { FindBicyclesDto } from "./dto/index.js"
+import { FindManyParams } from "./bicycles.types.js"
 
 @Injectable()
 export class BicyclesRepository {
@@ -16,16 +16,16 @@ export class BicyclesRepository {
       : this.repository.findOneBy({ id })
   }
 
-  findMany(dto: FindBicyclesDto) {
+  findMany(params: FindManyParams) {
     return this.repository.findAndCount({
       where: {
-        ...(dto.model ? { model: ILike(`%${dto.model}%`) } : {}),
-        ...(dto.location ? { location: ILike(`%${dto.location}%`) } : {}),
-        ...(dto.status ? { status: dto.status } : {})
+        ...(params.model ? { model: ILike(`%${params.model}%`) } : {}),
+        ...(params.location ? { location: ILike(`%${params.location}%`) } : {}),
+        ...(params.status ? { status: params.status } : {})
       },
-      take: dto.limit,
-      skip: dto.limit * (dto.page - 1),
-      order: dto.sort ? { [dto.sort]: dto.order } : { id: dto.order }
+      take: params.take,
+      skip: params.skip,
+      order: params.sort ? { [params.sort]: params.order } : { id: params.order }
     })
   }
 

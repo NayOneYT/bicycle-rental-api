@@ -45,7 +45,12 @@ export class UsersService {
   }
 
   findMany(dto: FindUsersDto) {
-    return this.usersRepository.findMany(dto)
+    return this.usersRepository.findMany({
+      take: dto.limit,
+      skip: dto.limit * (dto.page - 1),
+      order: dto.order,
+      role: dto.role
+    })
   }
 
   async update(id: number, dto: UpdateUserDto) {

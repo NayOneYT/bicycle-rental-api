@@ -4,7 +4,7 @@ import { EntityManager, Repository } from "typeorm"
 
 import { User } from "@/database/entities/user.entity.js"
 
-import { FindUsersDto } from "./dto/index.js"
+import { FindManyParams } from "./users.types.js"
 
 @Injectable()
 export class UsersRepository {
@@ -24,12 +24,13 @@ export class UsersRepository {
     return this.repository.findOneBy({ email })
   }
 
-  findMany(dto: FindUsersDto) {
+  findMany(params: FindManyParams) {
     return this.repository.findAndCount({
-      where: dto.role ? { role: dto.role } : {},
+      where: params.role ? { role: params.role } : {},
       select: { id: true, username: true, email: true, role: true },
-      take: dto.limit,
-      skip: dto.limit * (dto.page - 1)
+      take: params.take,
+      skip: params.skip,
+      order: { id: params.order }
     })
   }
 

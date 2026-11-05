@@ -4,11 +4,7 @@ import { BicycleStatus } from "@/database/entities/bicycle.entity.js"
 import { IsNotEmptyString } from "@/shared/decorators/is-not-empty-string.decorator.js"
 import { PaginationDto } from "@/shared/pagination/pagination.dto.js"
 
-enum SortField {
-  Status = "status",
-  Location = "location",
-  PricePerHour = "pricePerHour"
-}
+import { SortField } from "../bicycles.types.js"
 
 export class FindBicyclesDto extends PaginationDto {
   @IsOptional()

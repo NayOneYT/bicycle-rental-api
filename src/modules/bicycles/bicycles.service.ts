@@ -12,7 +12,15 @@ export class BicyclesService {
   constructor(private readonly bicyclesRepository: BicyclesRepository) {}
 
   findMany(dto: FindBicyclesDto) {
-    return this.bicyclesRepository.findMany(dto)
+    return this.bicyclesRepository.findMany({
+      take: dto.limit,
+      skip: dto.limit * (dto.page - 1),
+      order: dto.order,
+      model: dto.model,
+      location: dto.location,
+      status: dto.status,
+      sort: dto.sort
+    })
   }
 
   async create(dto: CreateBicycleDto) {

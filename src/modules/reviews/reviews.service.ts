@@ -23,7 +23,14 @@ export class ReviewsService {
     return this.dataSource.transaction(async (manager) => {
       const bicycle = await this.bicyclesService.findOne(dto.bicycleId, manager)
       if (!bicycle) throw new AppError(AppErrorType.NotFound, "Bicycle not found")
-      return this.reviewsRepository.findByBicycleId(dto.bicycleId, dto)
+      return this.reviewsRepository.findByBicycleId({
+        take: dto.limit,
+        skip: dto.limit * (dto.page - 1),
+        order: dto.order,
+        bicycleId: dto.bicycleId,
+        rating: dto.rating,
+        sort: dto.sort
+      })
     })
   }
 

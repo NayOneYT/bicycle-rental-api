@@ -4,24 +4,24 @@ import { EntityManager, Repository } from "typeorm"
 
 import { Review } from "@/database/entities/review.entity.js"
 
-import { FindBicycleReviewsDto } from "./dto/index.js"
+import { FindByBicycleIdParams } from "./reviews.types.js"
 
 @Injectable()
 export class ReviewsRepository {
   constructor(@InjectRepository(Review) private readonly repository: Repository<Review>) {}
 
-  findByBicycleId(bicycleId: number, dto: FindBicycleReviewsDto) {
+  findByBicycleId(params: FindByBicycleIdParams) {
     return this.repository.findAndCount({
       where: {
         rental: {
-          bicycle: { id: bicycleId }
+          bicycle: { id: params.bicycleId }
         },
-        ...(dto.rating ? { rating: dto.rating } : {})
+        ...(params.rating ? { rating: params.rating } : {})
       },
       relations: { rental: { user: true } },
-      take: dto.limit,
-      skip: dto.limit * (dto.page - 1),
-      order: dto.sort ? { [dto.sort]: dto.order } : { id: dto.order }
+      take: params.take,
+      skip: params.skip,
+      order: params.sort ? { [params.sort]: params.order } : { id: params.order }
     })
   }
 

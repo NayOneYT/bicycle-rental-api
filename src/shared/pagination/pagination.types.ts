@@ -1,3 +1,5 @@
+import { SortOrder } from "./pagination.dto.js"
+
 export interface PaginationResponse<T> {
   data: T[]
   meta: {
@@ -5,4 +7,10 @@ export interface PaginationResponse<T> {
     page: number
     limit: number
   }
+}
+
+export interface PaginationParams {
+  take: number
+  skip: number
+  order: SortOrder
 }

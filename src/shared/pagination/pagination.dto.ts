@@ -1,7 +1,7 @@
 import { Type } from "class-transformer"
 import { IsEnum, IsInt, IsOptional, IsPositive, Max } from "class-validator"
 
-enum SortOrder {
+export enum SortOrder {
   ASC = "ASC",
   DESC = "DESC"
 }

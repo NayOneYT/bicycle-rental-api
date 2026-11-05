@@ -24,11 +24,26 @@ export class RentalsService {
   }
 
   findMany(dto: FindRentalsDto) {
-    return this.rentalsRepository.findMany(dto)
+    return this.rentalsRepository.findMany({
+      take: dto.limit,
+      skip: dto.limit * (dto.page - 1),
+      order: dto.order,
+      startTime: dto.startTime,
+      status: dto.status,
+      sort: dto.sort
+    })
   }
 
   myRentals(userId: number, dto: FindRentalsDto) {
-    return this.rentalsRepository.findMany(dto, userId)
+    return this.rentalsRepository.findMany({
+      take: dto.limit,
+      skip: dto.limit * (dto.page - 1),
+      order: dto.order,
+      startTime: dto.startTime,
+      status: dto.status,
+      sort: dto.sort,
+      userId: userId
+    })
   }
 
   create(userId: number, dto: CreateRentalDto) {

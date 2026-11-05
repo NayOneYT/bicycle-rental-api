@@ -4,7 +4,7 @@ import { EntityManager, LessThan, MoreThan, MoreThanOrEqual, Not, Repository } f
 
 import { Rental, RentalStatus } from "@/database/entities/rental.entity.js"
 
-import { FindRentalsDto } from "./dto/find-rentals.dto.js"
+import { FindManyParams } from "./rentals.types.js"
 
 @Injectable()
 export class RentalsRepository {
@@ -26,18 +26,18 @@ export class RentalsRepository {
     })
   }
 
-  findMany(dto: FindRentalsDto, userId?: number) {
+  findMany(params: FindManyParams) {
     return this.repository.findAndCount({
       where: {
-        ...(userId ? { user: { id: userId } } : {}),
-        ...(dto.startTime ? { startTime: MoreThanOrEqual(dto.startTime) } : {}),
-        ...(dto.status ? { status: dto.status } : {})
+        ...(params.userId ? { user: { id: params.userId } } : {}),
+        ...(params.startTime ? { startTime: MoreThanOrEqual(params.startTime) } : {}),
+        ...(params.status ? { status: params.status } : {})
       },
       relations: { user: true, bicycle: true },
       loadRelationIds: true,
-      take: dto.limit,
-      skip: dto.limit * (dto.page - 1),
-      order: dto.sort ? { [dto.sort]: dto.order } : { id: dto.order }
+      take: params.take,
+      skip: params.skip,
+      order: params.sort ? { [params.sort]: params.order } : { id: params.order }
     })
   }
 
