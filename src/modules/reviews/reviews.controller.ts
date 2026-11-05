@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post, Query, Req, UseGuards } from "@nestjs/common"
-import { ApiBearerAuth } from "@nestjs/swagger"
+import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger"
 
 import { PaginationResponse } from "@/shared/pagination/pagination.types.js"
 
@@ -9,10 +9,16 @@ import { CreateReviewDto, FindBicycleReviewsDto } from "./dto/index.js"
 import { ReviewsService } from "./reviews.service.js"
 import { ReviewResponse } from "./reviews.types.js"
 
+@ApiTags("Отзывы")
 @Controller("reviews")
 export class ReviewsController {
   constructor(private readonly reviewsService: ReviewsService) {}
 
+  @ApiOperation({
+    summary: "(Все) Получить отзывы",
+    description:
+      "Возвращает постраничный список отзывов на велосипед с переданным ID с возможностью фильтрации по оценке."
+  })
   @Get()
   async findMany(@Query() dto: FindBicycleReviewsDto): Promise<PaginationResponse<ReviewResponse>> {
     const [reviews, total] = await this.reviewsService.findMany(dto)
@@ -30,6 +36,11 @@ export class ReviewsController {
   }
 
   @ApiBearerAuth()
+  @ApiOperation({
+    summary: "(Пользователи) Создать отзыв",
+    description:
+      "Создает и возвращает отзыв в системе на прокат с переданным ID. Доступно только пользователю создавшему прокат по его завершению."
+  })
   @UseGuards(JwtAccessGuard)
   @Post()
   async create(@Req() req: { user: JwtAccessRequestUser }, @Body() dto: CreateReviewDto) {

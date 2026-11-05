@@ -12,7 +12,7 @@ import {
   Query,
   UseGuards
 } from "@nestjs/common"
-import { ApiBearerAuth } from "@nestjs/swagger"
+import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger"
 
 import { User } from "@/database/entities/user.entity.js"
 import { ApiParamId } from "@/shared/decorators/index.js"
@@ -23,47 +23,62 @@ import { CreateUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
 import { discardThePassword } from "./user.mapper.js"
 import { UsersService } from "./users.service.js"
 
+@ApiTags("Пользователи")
+@ApiBearerAuth()
+@UseGuards(JwtAccessGuard, AdminGuard)
 @Controller("users")
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @ApiBearerAuth()
-  @UseGuards(JwtAccessGuard, AdminGuard)
+  @ApiOperation({
+    summary: "(Администраторы) Создать пользователя",
+    description:
+      "Создает и возвращает нового пользователя в системе, если переданы незанятые username и email. Пользователю можно присвоить роль."
+  })
   @Post()
   async create(@Body() dto: CreateUserDto) {
     const user = discardThePassword(await this.usersService.create(dto))
     return { user }
   }
 
-  @ApiBearerAuth()
+  @ApiOperation({
+    summary: "(Администраторы) Получить пользователя",
+    description: "Возвращает пользователя по указанному ID."
+  })
   @ApiParamId("ID пользователя.")
-  @UseGuards(JwtAccessGuard, AdminGuard)
   @Get(":id")
   async findOne(@Param("id", ParseIntPipe) id: number) {
     const user = discardThePassword(await this.usersService.findOne(id))
     return { user }
   }
 
-  @ApiBearerAuth()
-  @UseGuards(JwtAccessGuard, AdminGuard)
+  @ApiOperation({
+    summary: "(Администраторы) Получить пользователей",
+    description: "Возвращает постраничный список пользователей с возможностью фильтрации по роли."
+  })
   @Get()
   async findMany(@Query() dto: FindUsersDto): Promise<PaginationResponse<User>> {
     const [users, total] = await this.usersService.findMany(dto)
     return { data: users, meta: { total, page: dto.page, limit: dto.limit } }
   }
 
-  @ApiBearerAuth()
+  @ApiOperation({
+    summary: "(Администраторы) Обновить пользователя",
+    description:
+      "Обновляет переданные поля пользователя по указанному ID и возвращает обновленного пользователя. При изменении username или email проверяется их занятость."
+  })
   @ApiParamId("ID пользователя.")
-  @UseGuards(JwtAccessGuard, AdminGuard)
   @Patch(":id")
   async update(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateUserDto) {
     const user = discardThePassword(await this.usersService.update(id, dto))
     return { user }
   }
 
-  @ApiBearerAuth()
+  @ApiOperation({
+    summary: "(Администраторы) Удалить пользователя",
+    description: "Удаляет пользователя из системы по указанному ID вместе со связанными сессиями."
+  })
   @ApiParamId("ID пользователя.")
-  @UseGuards(JwtAccessGuard, AdminGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":id")
   delete(@Param("id", ParseIntPipe) id: number) {
