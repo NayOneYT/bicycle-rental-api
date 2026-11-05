@@ -14,6 +14,9 @@ import {
 } from "@nestjs/common"
 import { ApiBearerAuth } from "@nestjs/swagger"
 
+import { Rental } from "@/database/entities/rental.entity.js"
+import { PaginationResponse } from "@/shared/pagination/pagination.types.js"
+
 import { JwtAccessRequestUser } from "../auth-security/auth-security.types.js"
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { CreateRentalDto, FindRentalsDto } from "./dto/index.js"
@@ -26,15 +29,17 @@ export class RentalsController {
   @ApiBearerAuth()
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Get()
-  async findMany(@Query() dto: FindRentalsDto) {
-    return { rentals: await this.rentalsService.findMany(dto) }
+  async findMany(@Query() dto: FindRentalsDto): Promise<PaginationResponse<Rental>> {
+    const [rentals, total] = await this.rentalsService.findMany(dto)
+    return { data: rentals, meta: { total, page: dto.page, limit: dto.limit } }
   }
 
   @ApiBearerAuth()
   @UseGuards(JwtAccessGuard)
   @Get("my")
   async myRentals(@Req() req: { user: JwtAccessRequestUser }, @Query() dto: FindRentalsDto) {
-    return { rentals: await this.rentalsService.myRentals(req.user.id, dto) }
+    const [rentals, total] = await this.rentalsService.myRentals(req.user.id, dto)
+    return { data: rentals, meta: { total, page: dto.page, limit: dto.limit } }
   }
 
   @ApiBearerAuth()

@@ -14,6 +14,9 @@ import {
 } from "@nestjs/common"
 import { ApiBearerAuth } from "@nestjs/swagger"
 
+import { Bicycle } from "@/database/entities/bicycle.entity.js"
+import type { PaginationResponse } from "@/shared/pagination/pagination.types.js"
+
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { BicyclesService } from "./bicycles.service.js"
 import { CreateBicycleDto, FindBicyclesDto } from "./dto/index.js"
@@ -24,8 +27,9 @@ export class BicyclesController {
   constructor(private readonly bicyclesService: BicyclesService) {}
 
   @Get()
-  async findMany(@Query() dto: FindBicyclesDto) {
-    return { bicycles: await this.bicyclesService.findMany(dto) }
+  async findMany(@Query() dto: FindBicyclesDto): Promise<PaginationResponse<Bicycle>> {
+    const [bicycles, total] = await this.bicyclesService.findMany(dto)
+    return { data: bicycles, meta: { total, page: dto.page, limit: dto.limit } }
   }
 
   @ApiBearerAuth()

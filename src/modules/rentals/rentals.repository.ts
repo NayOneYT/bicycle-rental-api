@@ -27,7 +27,7 @@ export class RentalsRepository {
   }
 
   findMany(dto: FindRentalsDto, userId?: number) {
-    return this.repository.find({
+    return this.repository.findAndCount({
       where: {
         ...(userId ? { user: { id: userId } } : {}),
         ...(dto.startTime ? { startTime: MoreThanOrEqual(dto.startTime) } : {}),

@@ -25,7 +25,7 @@ export class UsersRepository {
   }
 
   findMany(dto: FindUsersDto) {
-    return this.repository.find({
+    return this.repository.findAndCount({
       where: dto.role ? { role: dto.role } : {},
       select: { id: true, username: true, email: true, role: true },
       take: dto.limit,

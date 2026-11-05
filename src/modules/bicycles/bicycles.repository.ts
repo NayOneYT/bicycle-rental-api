@@ -17,7 +17,7 @@ export class BicyclesRepository {
   }
 
   findMany(dto: FindBicyclesDto) {
-    return this.repository.find({
+    return this.repository.findAndCount({
       where: {
         ...(dto.model ? { model: dto.model } : {}),
         ...(dto.location ? { location: dto.location } : {}),

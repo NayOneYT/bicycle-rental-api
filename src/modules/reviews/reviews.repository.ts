@@ -11,7 +11,7 @@ export class ReviewsRepository {
   constructor(@InjectRepository(Review) private readonly repository: Repository<Review>) {}
 
   findByBicycleId(bicycleId: number, dto: FindBicycleReviewsDto) {
-    return this.repository.find({
+    return this.repository.findAndCount({
       where: {
         rental: {
           bicycle: { id: bicycleId }

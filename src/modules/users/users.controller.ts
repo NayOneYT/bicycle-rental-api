@@ -14,6 +14,9 @@ import {
 } from "@nestjs/common"
 import { ApiBearerAuth } from "@nestjs/swagger"
 
+import { User } from "@/database/entities/user.entity.js"
+import { PaginationResponse } from "@/shared/pagination/pagination.types.js"
+
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { CreateUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
 import { discardThePassword } from "./user.mapper.js"
@@ -42,8 +45,9 @@ export class UsersController {
   @ApiBearerAuth()
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Get()
-  async findMany(@Query() dto: FindUsersDto) {
-    return { users: await this.usersService.findMany(dto) }
+  async findMany(@Query() dto: FindUsersDto): Promise<PaginationResponse<User>> {
+    const [users, total] = await this.usersService.findMany(dto)
+    return { data: users, meta: { total, page: dto.page, limit: dto.limit } }
   }
 
   @ApiBearerAuth()
