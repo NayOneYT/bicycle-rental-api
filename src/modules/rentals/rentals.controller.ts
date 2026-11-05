@@ -15,6 +15,7 @@ import {
 import { ApiBearerAuth } from "@nestjs/swagger"
 
 import { Rental } from "@/database/entities/rental.entity.js"
+import { ApiParamId } from "@/shared/decorators/index.js"
 import { PaginationResponse } from "@/shared/pagination/pagination.types.js"
 
 import { JwtAccessRequestUser } from "../auth-security/auth-security.types.js"
@@ -50,6 +51,7 @@ export class RentalsController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID проката.")
   @UseGuards(JwtAccessGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Patch(":id/cancel")
@@ -58,6 +60,7 @@ export class RentalsController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID проката.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Patch(":id/start")
@@ -66,6 +69,7 @@ export class RentalsController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID проката.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Patch(":id/complete")

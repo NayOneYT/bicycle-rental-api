@@ -15,6 +15,7 @@ import {
 import { ApiBearerAuth } from "@nestjs/swagger"
 
 import { Bicycle } from "@/database/entities/bicycle.entity.js"
+import { ApiParamId } from "@/shared/decorators/index.js"
 import type { PaginationResponse } from "@/shared/pagination/pagination.types.js"
 
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
@@ -40,6 +41,7 @@ export class BicyclesController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID велосипеда.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Patch(":id")
   async update(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateBicycleDto) {
@@ -47,6 +49,7 @@ export class BicyclesController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID велосипеда.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":id")

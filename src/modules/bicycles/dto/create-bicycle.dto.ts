@@ -1,12 +1,12 @@
-import { IsNotEmptyString, IsPrice } from "@/shared/decorators/index.js"
+import { IsLocation, IsModel, IsPricePerHour } from "../decorators/index.js"
 
 export class CreateBicycleDto {
-  @IsNotEmptyString()
+  @IsModel()
   model: string
 
-  @IsNotEmptyString()
+  @IsLocation()
   location: string
 
-  @IsPrice()
+  @IsPricePerHour()
   pricePerHour: string
 }

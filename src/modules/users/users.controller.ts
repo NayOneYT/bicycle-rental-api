@@ -15,6 +15,7 @@ import {
 import { ApiBearerAuth } from "@nestjs/swagger"
 
 import { User } from "@/database/entities/user.entity.js"
+import { ApiParamId } from "@/shared/decorators/index.js"
 import { PaginationResponse } from "@/shared/pagination/pagination.types.js"
 
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
@@ -35,6 +36,7 @@ export class UsersController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID пользователя.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Get(":id")
   async findOne(@Param("id", ParseIntPipe) id: number) {
@@ -51,6 +53,7 @@ export class UsersController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID пользователя.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Patch(":id")
   async update(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateUserDto) {
@@ -59,6 +62,7 @@ export class UsersController {
   }
 
   @ApiBearerAuth()
+  @ApiParamId("ID пользователя.")
   @UseGuards(JwtAccessGuard, AdminGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(":id")

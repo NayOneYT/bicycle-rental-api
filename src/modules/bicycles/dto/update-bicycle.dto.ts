@@ -1,17 +1,17 @@
 import { IsOptional } from "class-validator"
 
-import { IsNotEmptyString, IsPrice } from "@/shared/decorators/index.js"
+import { IsLocation, IsModel, IsPricePerHour } from "../decorators/index.js"
 
 export class UpdateBicycleDto {
   @IsOptional()
-  @IsNotEmptyString()
+  @IsModel()
   model?: string
 
   @IsOptional()
-  @IsNotEmptyString()
+  @IsLocation()
   location?: string
 
   @IsOptional()
-  @IsPrice()
+  @IsPricePerHour()
   pricePerHour?: string
 }

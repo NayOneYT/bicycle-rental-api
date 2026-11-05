@@ -1,7 +1,6 @@
-import { IsNotEmpty, IsString } from "class-validator"
+import { IsRefreshToken } from "../decorators/index.js"
 
 export class LogoutDto {
-  @IsString()
-  @IsNotEmpty()
+  @IsRefreshToken()
   refreshToken: string
 }

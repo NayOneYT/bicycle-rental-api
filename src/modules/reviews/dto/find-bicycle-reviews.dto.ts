@@ -1,22 +1,25 @@
+import { ApiProperty } from "@nestjs/swagger"
 import { Type } from "class-transformer"
-import { IsEnum, IsOptional } from "class-validator"
+import { IsOptional } from "class-validator"
 
-import { IsId } from "@/shared/decorators/is-id.decorator.js"
+import { IsId, IsSortField } from "@/shared/decorators/index.js"
 import { PaginationDto } from "@/shared/pagination/pagination.dto.js"
 
-import { IsRating } from "../decorators/is-rating.decorator.js"
+import { IsRating } from "../decorators/index.js"
 import { SortField } from "../reviews.types.js"
 
 export class FindBicycleReviewsDto extends PaginationDto {
+  @ApiProperty({ description: "ID Велосипеда." })
   @Type(() => Number)
   @IsId()
   bicycleId: number
 
   @IsOptional()
+  @Type(() => Number)
   @IsRating()
   rating?: number
 
   @IsOptional()
-  @IsEnum(SortField)
+  @IsSortField(SortField, SortField.UpdatedAt)
   sort?: SortField
 }
