@@ -16,6 +16,7 @@ import { ApiBearerAuth } from "@nestjs/swagger"
 
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
 import { CreateUserDto, FindUsersDto, UpdateUserDto } from "./dto/index.js"
+import { discardThePassword } from "./user.mapper.js"
 import { UsersService } from "./users.service.js"
 
 @Controller("users")
@@ -26,8 +27,7 @@ export class UsersController {
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Post()
   async create(@Body() dto: CreateUserDto) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { passwordHash, ...user } = await this.usersService.create(dto)
+    const user = discardThePassword(await this.usersService.create(dto))
     return { user }
   }
 
@@ -35,8 +35,7 @@ export class UsersController {
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Get(":id")
   async findOne(@Param("id", ParseIntPipe) id: number) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { passwordHash, ...user } = await this.usersService.findOne(id)
+    const user = discardThePassword(await this.usersService.findOne(id))
     return { user }
   }
 
@@ -51,8 +50,7 @@ export class UsersController {
   @UseGuards(JwtAccessGuard, AdminGuard)
   @Patch(":id")
   async update(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateUserDto) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { passwordHash, ...user } = await this.usersService.update(id, dto)
+    const user = discardThePassword(await this.usersService.update(id, dto))
     return { user }
   }
 

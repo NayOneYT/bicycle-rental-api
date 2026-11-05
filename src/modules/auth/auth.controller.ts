@@ -2,6 +2,7 @@ import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from "@n
 
 import { JwtRefreshRequestUser } from "../auth-security/auth-security.types.js"
 import { JwtRefreshGuard } from "../auth-security/guards/jwt-refresh.guard.js"
+import { discardThePassword } from "../users/user.mapper.js"
 import { AuthService } from "./auth.service.js"
 import { LoginDto, LogoutDto, RefreshDto, RegisterDto } from "./dto/index.js"
 
@@ -11,8 +12,7 @@ export class AuthController {
 
   @Post("register")
   async register(@Body() dto: RegisterDto) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { passwordHash, ...user } = await this.authService.register(dto)
+    const user = discardThePassword(await this.authService.register(dto))
     return { user }
   }
 
