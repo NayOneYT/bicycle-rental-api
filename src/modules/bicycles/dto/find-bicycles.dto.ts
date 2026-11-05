@@ -1,8 +1,8 @@
-import { Type } from "class-transformer"
-import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsPositive, IsString } from "class-validator"
+import { IsEnum, IsOptional } from "class-validator"
 
 import { BicycleStatus } from "@/database/entities/bicycle.entity.js"
 import { IsNotEmptyString } from "@/shared/decorators/is-not-empty-string.decorator.js"
+import { PaginationDto } from "@/shared/pagination/pagination.dto.js"
 
 enum SortField {
   Status = "status",
@@ -10,19 +10,13 @@ enum SortField {
   PricePerHour = "pricePerHour"
 }
 
-enum SortOrder {
-  ASC = "ASC",
-  DESC = "DESC"
-}
-
-export class FindBicyclesDto {
+export class FindBicyclesDto extends PaginationDto {
   @IsOptional()
   @IsNotEmptyString()
   model?: string
 
   @IsOptional()
-  @IsString()
-  @IsNotEmpty()
+  @IsNotEmptyString()
   location?: string
 
   @IsOptional()
@@ -30,22 +24,6 @@ export class FindBicyclesDto {
   status?: BicycleStatus
 
   @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @IsPositive()
-  limit: number = 10
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @IsPositive()
-  page: number = 1
-
-  @IsOptional()
   @IsEnum(SortField)
   sort?: SortField
-
-  @IsOptional()
-  @IsEnum(SortOrder)
-  order: SortOrder = SortOrder.ASC
 }

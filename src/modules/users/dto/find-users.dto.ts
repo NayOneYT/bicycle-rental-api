@@ -1,22 +1,10 @@
-import { Type } from "class-transformer"
-import { IsEnum, IsInt, IsOptional, IsPositive } from "class-validator"
+import { IsEnum, IsOptional } from "class-validator"
 
 import { UserRole } from "@/database/entities/user.entity.js"
+import { PaginationDto } from "@/shared/pagination/pagination.dto.js"
 
-export class FindUsersDto {
+export class FindUsersDto extends PaginationDto {
   @IsOptional()
   @IsEnum(UserRole)
   role?: UserRole
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @IsPositive()
-  limit: number = 10
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @IsPositive()
-  page: number = 1
 }
