@@ -1,5 +1,14 @@
 import { Body, Controller, HttpCode, HttpStatus, Post, Req, UseGuards } from "@nestjs/common"
-import { ApiOperation, ApiTags } from "@nestjs/swagger"
+import {
+  ApiConflictResponse,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags
+} from "@nestjs/swagger"
+
+import { ApiUnauthorizedError, ApiValidationError } from "@/shared/decorators/index.js"
 
 import { JwtRefreshRequestUser } from "../auth-security/auth-security.types.js"
 import { JwtRefreshGuard } from "../auth-security/guards/jwt-refresh.guard.js"
@@ -16,6 +25,44 @@ export class AuthController {
     summary: "(Все) Зарегистрироваться",
     description: "Создает и возвращает нового пользователя в системе, если переданы незанятые username и email."
   })
+  @ApiCreatedResponse({
+    description: "Регистрация прошла успешно",
+    example: {
+      user: {
+        id: 2,
+        username: "username",
+        email: "email@example.com",
+        role: "User"
+      }
+    }
+  })
+  @ApiValidationError()
+  @ApiConflictResponse({
+    description: "Указан занятый username",
+    example: {
+      statusCode: 409,
+      error: "Conflict",
+      message: "This username is taken",
+      details: {
+        username: "This username is taken"
+      },
+      path: "/api/auth/register",
+      timestamp: "2026-11-05T18:59:10.981Z"
+    }
+  })
+  @ApiConflictResponse({
+    description: "Указан занятый email",
+    example: {
+      statusCode: 409,
+      error: "Conflict",
+      message: "This email is taken",
+      details: {
+        email: "This email is taken"
+      },
+      path: "/api/auth/register",
+      timestamp: "2026-11-05T18:59:18.153Z"
+    }
+  })
   @Post("register")
   async register(@Body() dto: RegisterDto) {
     const user = discardThePassword(await this.authService.register(dto))
@@ -27,6 +74,17 @@ export class AuthController {
     description:
       "Выполняет аутентификацию пользователя в системе. Если пользователь существует и пароль верный - возвращает access- и refresh-токены"
   })
+  @ApiOkResponse({
+    description: "Успешный вход",
+    example: {
+      accessToken:
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzkzOTA1NTI3LCJleHAiOjE3OTM5MDU4Mjd9.yklyU_LpIp_sN6PBi4d_th7YDydw2DMTXqSKgK7tCSE",
+      refreshToken:
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTc5MzkwNTUyNywiZXhwIjoxNzk2NDk3NTI3fQ.0mZjLtA__LchvVTTcfZvfpgDNJ9cIRythebWBHO-ESU"
+    }
+  })
+  @ApiUnauthorizedError()
+  @ApiValidationError()
   @HttpCode(HttpStatus.OK)
   @Post("login")
   login(@Body() dto: LoginDto) {
@@ -37,6 +95,17 @@ export class AuthController {
     summary: "(Пользователи) Обновить токены",
     description: "Выполняет обновление access- и refresh-токенов пользователя, если передан валидный refresh-токен."
   })
+  @ApiOkResponse({
+    description: "Токены успешно обновлены",
+    example: {
+      accessToken:
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzkzOTA1NTI3LCJleHAiOjE3OTM5MDU4Mjd9.yklyU_LpIp_sN6PBi4d_th7YDydw2DMTXqSKgK7tCSE",
+      refreshToken:
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTc5MzkwNTUyNywiZXhwIjoxNzk2NDk3NTI3fQ.0mZjLtA__LchvVTTcfZvfpgDNJ9cIRythebWBHO-ESU"
+    }
+  })
+  @ApiUnauthorizedError()
+  @ApiValidationError()
   @UseGuards(JwtRefreshGuard)
   @HttpCode(HttpStatus.OK)
   @Post("refresh")
@@ -49,6 +118,9 @@ export class AuthController {
     description:
       "Выполняет выход пользователя из системы (серверная инвалидация refresh-токена), если передан валидный refresh-токен."
   })
+  @ApiNoContentResponse({ description: "Успешный выход" })
+  @ApiUnauthorizedError()
+  @ApiValidationError()
   @UseGuards(JwtRefreshGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post("logout")

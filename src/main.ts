@@ -17,17 +17,7 @@ const SWAGGER_DESCRIPTION = `
   <li>Нажмите на кнопку <b>Authorize</b> в форме, после чего закройте ее.</li>
 </ol>
 <h3>Формат ошибок:</h3>
-<pre>
-{
-  "statusCode": 404,
-  "error": "Not Found",
-  "message": "User not found",
-  "details": null,
-  "path": "/api/users/find-one?id=123",
-  "timestamp": "2026-11-02T09:41:15.211Z"
-}
-</pre>
-Подробности можно изучить в <a href="https://github.com/NayOneYT/modsen-bicycle-rental-app/blob/main/README.md">README проекта</a>.
+<p>Все ошибки возвращаются в едином JSON-формате.<br>Структура ответа и примеры доступны в документации эндпоинтов.</p>
 `
 
 async function bootstrap() {

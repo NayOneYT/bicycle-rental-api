@@ -12,10 +12,17 @@ import {
   Query,
   UseGuards
 } from "@nestjs/common"
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger"
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags
+} from "@nestjs/swagger"
 
 import { User } from "@/database/entities/user.entity.js"
-import { ApiParamId } from "@/shared/decorators/index.js"
+import { ApiForbiddenError, ApiParamId, ApiUnauthorizedError, ApiValidationError } from "@/shared/decorators/index.js"
 import { PaginationResponse } from "@/shared/pagination/pagination.types.js"
 
 import { AdminGuard, JwtAccessGuard } from "../auth-security/guards/index.js"
@@ -35,6 +42,20 @@ export class UsersController {
     description:
       "Создает и возвращает нового пользователя в системе, если переданы незанятые username и email. Пользователю можно присвоить роль."
   })
+  @ApiCreatedResponse({
+    description: "Пользователь успешно создан",
+    example: {
+      user: {
+        id: 2,
+        username: "username",
+        email: "email@example.com",
+        role: "User"
+      }
+    }
+  })
+  @ApiUnauthorizedError()
+  @ApiForbiddenError()
+  @ApiValidationError()
   @Post()
   async create(@Body() dto: CreateUserDto) {
     const user = discardThePassword(await this.usersService.create(dto))
@@ -45,6 +66,19 @@ export class UsersController {
     summary: "(Администраторы) Получить пользователя",
     description: "Возвращает пользователя по указанному ID."
   })
+  @ApiOkResponse({
+    description: "Пользователь успешно получен",
+    example: {
+      user: {
+        id: 2,
+        username: "username",
+        email: "email@example.com",
+        role: "User"
+      }
+    }
+  })
+  @ApiUnauthorizedError()
+  @ApiForbiddenError()
   @ApiParamId("ID пользователя.")
   @Get(":id")
   async findOne(@Param("id", ParseIntPipe) id: number) {
@@ -56,6 +90,49 @@ export class UsersController {
     summary: "(Администраторы) Получить пользователей",
     description: "Возвращает постраничный список пользователей с возможностью фильтрации по роли."
   })
+  @ApiOkResponse({
+    description: "Постраничный список пользователей",
+    examples: {
+      usersFound: {
+        summary: "Пользователи найдены",
+        value: {
+          data: [
+            {
+              id: 1,
+              username: "john_doe",
+              email: "john@doe.com",
+              role: "Admin"
+            },
+            {
+              id: 2,
+              username: "username",
+              email: "email@example.com",
+              role: "User"
+            }
+          ],
+          meta: {
+            total: 2,
+            page: 1,
+            limit: 10
+          }
+        }
+      },
+      usersNotFound: {
+        summary: "Пользователи не найдены",
+        value: {
+          data: [],
+          meta: {
+            total: 0,
+            page: 1,
+            limit: 10
+          }
+        }
+      }
+    }
+  })
+  @ApiUnauthorizedError()
+  @ApiForbiddenError()
+  @ApiValidationError()
   @Get()
   async findMany(@Query() dto: FindUsersDto): Promise<PaginationResponse<User>> {
     const [users, total] = await this.usersService.findMany(dto)
@@ -67,6 +144,20 @@ export class UsersController {
     description:
       "Обновляет переданные поля пользователя по указанному ID и возвращает обновленного пользователя. При изменении username или email проверяется их занятость."
   })
+  @ApiOkResponse({
+    description: "Пользователь успешно обновлен",
+    example: {
+      user: {
+        id: 2,
+        username: "username",
+        email: "email@example.com",
+        role: "User"
+      }
+    }
+  })
+  @ApiUnauthorizedError()
+  @ApiForbiddenError()
+  @ApiValidationError()
   @ApiParamId("ID пользователя.")
   @Patch(":id")
   async update(@Param("id", ParseIntPipe) id: number, @Body() dto: UpdateUserDto) {
@@ -78,8 +169,11 @@ export class UsersController {
     summary: "(Администраторы) Удалить пользователя",
     description: "Удаляет пользователя из системы по указанному ID вместе со связанными сессиями."
   })
-  @ApiParamId("ID пользователя.")
+  @ApiNoContentResponse({ description: "Пользователь успешно удален" })
+  @ApiUnauthorizedError()
+  @ApiForbiddenError()
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiParamId("ID пользователя.")
   @Delete(":id")
   delete(@Param("id", ParseIntPipe) id: number) {
     return this.usersService.delete(id)

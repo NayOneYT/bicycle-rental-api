@@ -1,4 +1,7 @@
+export * from "./api-forbidden-error.decorator.js"
 export * from "./api-param-id.decorator.js"
+export * from "./api-unauthorized-error.decorator.js"
+export * from "./api-validation-error.decorator.js"
 export * from "./is-email.decorator.js"
 export * from "./is-id.decorator.js"
 export * from "./is-not-empty-string.decorator.js"
